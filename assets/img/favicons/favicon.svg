@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="fvRim" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.28" stop-color="#9aa9c0"/>
+      <stop offset="0.5" stop-color="#3b485e"/>
+      <stop offset="0.7" stop-color="#ff2e42"/>
+      <stop offset="1" stop-color="#ff9aa3"/>
+    </linearGradient>
+    <radialGradient id="fvGlow" cx="0.5" cy="0.44" r="0.64">
+      <stop offset="0" stop-color="#651424"/>
+      <stop offset="0.58" stop-color="#200c15"/>
+      <stop offset="1" stop-color="#0a0d15"/>
+    </radialGradient>
+    <linearGradient id="fvLegL" x1="0.1" y1="0" x2="0.9" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.5" stop-color="#c7d2e5"/>
+      <stop offset="1" stop-color="#66758f"/>
+    </linearGradient>
+    <linearGradient id="fvLegR" x1="0.9" y1="0" x2="0.1" y2="1">
+      <stop offset="0" stop-color="#f4f7fc"/>
+      <stop offset="0.5" stop-color="#a5b3ca"/>
+      <stop offset="1" stop-color="#3f4d64"/>
+    </linearGradient>
+    <linearGradient id="fvBlade" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ff1d34" stop-opacity="0"/>
+      <stop offset="0.08" stop-color="#ff2338"/>
+      <stop offset="0.5" stop-color="#fff8f8"/>
+      <stop offset="0.92" stop-color="#ff2338"/>
+      <stop offset="1" stop-color="#ff1d34" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="fvGlowF" x="-60%" y="-300%" width="220%" height="700%">
+      <feGaussianBlur stdDeviation="1.1" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <clipPath id="fvPlate"><path d="M32 5 L57 18.9 L57 45.1 L32 59 L7 45.1 L7 18.9 Z"/></clipPath>
+  </defs>
+
+  <path d="M32 1.5 L60.5 17.25 L60.5 46.75 L32 62.5 L3.5 46.75 L3.5 17.25 Z" fill="url(#fvRim)"/>
+  <g clip-path="url(#fvPlate)">
+    <rect width="64" height="64" fill="url(#fvGlow)"/>
+    <!-- bold A legs -->
+    <path d="M36.4 10.25 L14.08 47.25 L23.6 47.25 L34 25.3 Z" fill="url(#fvLegL)"/>
+    <path d="M36.4 10.25 L49.08 47.25 L39.6 47.25 L34 25.3 Z" fill="url(#fvLegR)"/>
+    <!-- inner red edges -->
+    <path d="M34 25.3 L23.6 47.25 L25.5 47.25 L34 28.1 Z" fill="#ff2e42"/>
+    <path d="M34 25.3 L39.6 47.25 L37.7 47.25 L34 28.1 Z" fill="#ff2e42" opacity="0.92"/>
+    <!-- energy blade -->
+    <g transform="rotate(-11 32 38)" filter="url(#fvGlowF)">
+      <rect x="2" y="35.8" width="60" height="4.4" rx="2.2" fill="url(#fvBlade)"/>
+      <rect x="5" y="37.05" width="54" height="1.9" rx="0.95" fill="#fffafa"/>
+    </g>
+  </g>
+</svg>

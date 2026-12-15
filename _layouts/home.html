@@ -1,0 +1,197 @@
+---
+layout: default
+---
+
+{% include lang.html %}
+
+{% assign all_pinned = site.posts | where: 'pin', 'true' %}
+{% assign all_normal = site.posts | where_exp: 'item', 'item.pin != true and item.hidden != true' %}
+
+{% assign posts = '' | split: '' %}
+
+<!-- Get pinned posts on current page -->
+
+{% assign visible_start = paginator.page | minus: 1 | times: paginator.per_page %}
+{% assign visible_end = visible_start | plus: paginator.per_page %}
+
+{% if all_pinned.size > visible_start %}
+  {% if all_pinned.size > visible_end %}
+    {% assign pinned_size = paginator.per_page %}
+  {% else %}
+    {% assign pinned_size = all_pinned.size | minus: visible_start %}
+  {% endif %}
+
+  {% for i in (visible_start..all_pinned.size) limit: pinned_size %}
+    {% assign posts = posts | push: all_pinned[i] %}
+  {% endfor %}
+{% else %}
+  {% assign pinned_size = 0 %}
+{% endif %}
+
+<!-- Get normal posts on current page -->
+
+{% assign normal_size = paginator.posts | size | minus: pinned_size %}
+
+{% if normal_size > 0 %}
+  {% if pinned_size > 0 %}
+    {% assign normal_start = 0 %}
+  {% else %}
+    {% assign normal_start = visible_start | minus: all_pinned.size %}
+  {% endif %}
+
+  {% assign normal_end = normal_start | plus: normal_size | minus: 1 %}
+
+  {% for i in (normal_start..normal_end) %}
+    {% assign posts = posts | push: all_normal[i] %}
+  {% endfor %}
+{% endif %}
+
+{% if paginator.page == 1 %}
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="hero-eyebrow">
+        <span class="dot"></span>
+        CRTO &middot; CRTP &middot; Red Team Operator
+      </p>
+
+      <h1>
+        Adversary tradecraft,<br>
+        <span class="grad">documented.</span>
+      </h1>
+
+      <p class="hero-sub">
+        HackTheBox and VulnLab writeups, Active Directory attack paths, C2 tradecraft and
+        malware development notes &mdash; written the way an operator actually works a box.
+      </p>
+
+      <div class="hero-actions">
+        <a class="btn-accent" href="{{ '/archives/' | relative_url }}">
+          Browse writeups
+          <i class="fas fa-arrow-right"></i>
+        </a>
+        <a class="btn-ghost" href="{{ '/about/' | relative_url }}">About me</a>
+      </div>
+
+      <ul class="hero-stats">
+        <li>
+          <span class="num">{{ site.posts | size }}</span>
+          <span class="lbl">Writeups</span>
+        </li>
+        <li>
+          <span class="num">{{ site.categories | size }}</span>
+          <span class="lbl">Categories</span>
+        </li>
+        <li>
+          <span class="num">{{ site.tags | size }}</span>
+          <span class="lbl">Tags</span>
+        </li>
+      </ul>
+    </div>
+
+    <div class="hero-term" aria-hidden="true">
+      <div class="term-bar"><span></span><span></span><span></span></div>
+      <pre><span class="p">a45hw1n@kali</span>:<span class="b">~</span>$ whoami
+<span class="o">> red team operator</span>
+<span class="p">a45hw1n@kali</span>:<span class="b">~</span>$ cat focus.txt
+<span class="o">> AD attack paths</span>
+<span class="o">> C2 tradecraft</span>
+<span class="o">> malware development</span>
+<span class="p">a45hw1n@kali</span>:<span class="b">~</span>$ <span class="cursor"></span></pre>
+    </div>
+  </section>
+{% endif %}
+
+<div id="post-list" class="post-grid">
+  {% for post in posts %}
+    <article class="post-card">
+      <a href="{{ post.url | relative_url }}" class="post-card-link">
+        {% assign lqip_attr = nil %}
+        {% if post.image %}
+          {% assign src = post.image.path | default: post.image %}
+
+          {% if post.media_subpath %}
+            {% unless src contains '://' %}
+              {% assign src = post.media_subpath
+                | append: '/'
+                | append: src
+                | replace: '///', '/'
+                | replace: '//', '/'
+              %}
+            {% endunless %}
+          {% endif %}
+
+          {% if post.image.lqip %}
+            {% assign lqip = post.image.lqip %}
+
+            {% if post.media_subpath %}
+              {% unless lqip contains 'data:' %}
+                {% assign lqip = post.media_subpath
+                  | append: '/'
+                  | append: lqip
+                  | replace: '///', '/'
+                  | replace: '//', '/'
+                %}
+              {% endunless %}
+            {% endif %}
+
+            {% assign lqip_attr = 'lqip="' | append: lqip | append: '"' %}
+          {% endif %}
+
+          {% assign alt = post.image.alt | xml_escape | default: post.title | xml_escape %}
+
+          <div class="post-card-media">
+            <img
+              src="{{ src }}"
+              alt="{{ alt }}"
+              loading="lazy"
+              decoding="async"
+              {{ lqip_attr }}
+            >
+            {% if post.categories.size > 0 %}
+              <span class="post-card-badge">{{ post.categories | last }}</span>
+            {% endif %}
+          </div>
+        {% endif %}
+
+        <div class="post-card-body">
+          <h2 class="post-card-title">{{ post.title }}</h2>
+
+          <p class="post-card-excerpt">
+            {% include post-summary.html max_length=150 %}
+          </p>
+
+          <div class="post-card-meta">
+            <span>
+              <i class="far fa-calendar fa-fw"></i>
+              {% include datetime.html date=post.date lang=lang %}
+            </span>
+            <span class="sep"></span>
+            <span>
+              <i class="far fa-clock fa-fw"></i>
+              {% include read-time.html content=post.content lang=lang %}
+            </span>
+            {% if post.categories.size > 0 %}
+              <span class="sep"></span>
+              <span>
+                <i class="far fa-folder-open fa-fw"></i>
+                {{ post.categories | last }}
+              </span>
+            {% endif %}
+          </div>
+        </div>
+
+        {% if post.pin %}
+          <span class="pin-badge">
+            <i class="fas fa-thumbtack fa-fw"></i>
+            {{ site.data.locales[lang].post.pin_prompt }}
+          </span>
+        {% endif %}
+      </a>
+    </article>
+  {% endfor %}
+</div>
+<!-- #post-list -->
+
+{% if paginator.total_pages > 1 %}
+  {% include post-paginator.html %}
+{% endif %}
