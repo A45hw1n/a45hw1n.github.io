@@ -1063,35 +1063,47 @@ article .post-meta i {
 
 /* Code blocks */
 
-.content .highlight {
+/* The outer wrapper (div.language-xxx) owns the frame + spacing */
+.content div[class^='language-'],
+.content .highlighter-rouge {
+  box-shadow: none;
+}
+
+.content div[class^='language-'] {
   position: relative;
   margin: 1.5rem 0;
   border: 1px solid var(--main-border-color);
   border-radius: 12px;
   background: var(--highlight-bg-color);
-  overflow: hidden;
+  overflow: hidden; /* keep header corners inside the radius */
 }
 
-.content .highlight::before {
+/* thin accent down the left edge of the code area */
+.content div[class^='language-']::before {
   content: '';
   position: absolute;
-  inset: 0 auto 0 0;
+  top: 2.25rem;
+  bottom: 0;
+  left: 0;
   width: 2px;
   background: linear-gradient(
     180deg,
-    rgba(245, 40, 63, 0.75),
+    rgba(245, 40, 63, 0.7),
     rgba(245, 40, 63, 0)
   );
   z-index: 2;
+  pointer-events: none;
 }
 
-.content .highlight .code-header {
+.content div[class^='language-'] > .code-header {
+  height: 2.25rem;
+  margin: 0;
+  padding: 0 0.35rem 0 0.75rem;
   border-bottom: 1px solid var(--main-border-color);
   background: rgba(255, 255, 255, 0.03);
 }
 
-.content .highlight .code-header .language-name,
-.content .highlight .code-header .code-copy {
+.content div[class^='language-'] > .code-header span::after {
   font-family: var(--font-mono);
   font-size: 0.68rem;
   letter-spacing: 0.08em;
@@ -1099,12 +1111,39 @@ article .post-meta i {
   color: var(--text-muted-color);
 }
 
+/* The scroll container: long lines scroll, nothing gets clipped */
+.content .highlight {
+  margin: 0;
+  padding-bottom: 0.5rem;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: thin;
+}
+
+.content .highlight::-webkit-scrollbar {
+  height: 8px;
+}
+
+/* Kill the inline <code> wrapper: it used to add phantom line boxes
+   (the big gap above the code) and stray red background fragments. */
+.content .highlight > code {
+  display: block;
+  padding: 0;
+  background: none;
+  color: inherit;
+  line-height: normal;
+}
+
+/* Tight typography, same as the stock theme */
 .content .highlight pre {
   margin: 0;
-  padding: 1rem 1.15rem;
+  padding: 0;
   font-family: var(--font-mono);
-  font-size: 0.82rem;
-  line-height: 1.7;
+  font-size: 0.85rem;
+  line-height: 1.4rem;
   background: transparent;
 }
 
