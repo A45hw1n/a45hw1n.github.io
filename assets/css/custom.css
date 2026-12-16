@@ -1466,3 +1466,93 @@ footer a:hover {
     transform: none;
   }
 }
+
+/* --------------------------------------------------------------------------
+   13. Custom mouse cursor (crimson dot + trailing reticle ring)
+   Mounted by /assets/js/cursor.js only on fine-pointer devices; when the
+   visitor prefers reduced motion the ring simply stops trailing the dot.
+   -------------------------------------------------------------------------- */
+
+html.has-cursor,
+html.has-cursor * {
+  cursor: none !important;
+}
+
+.cursor-dot,
+.cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 2147483647;
+  opacity: 0;
+  transition: opacity 0.22s ease;
+  will-change: transform;
+}
+
+.cursor-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 10px rgba(245, 40, 63, 0.85);
+}
+
+.cursor-ring {
+  width: 36px;
+  height: 36px;
+}
+
+.cursor-ring::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(245, 40, 63, 0.75);
+  background: transparent;
+  box-shadow: 0 0 14px rgba(245, 40, 63, 0.18);
+  transition:
+    width 0.22s ease,
+    height 0.22s ease,
+    border-radius 0.22s ease,
+    background-color 0.22s ease,
+    border-color 0.22s ease,
+    transform 0.22s ease;
+}
+
+html.cursor-on .cursor-dot,
+html.cursor-on .cursor-ring {
+  opacity: 1;
+}
+
+/* hovering links, buttons, cards */
+.cursor-ring.is-link::before {
+  transform: scale(1.55);
+  background: rgba(245, 40, 63, 0.12);
+  border-color: var(--accent);
+}
+
+/* over text fields: turn into a bar so typing still reads like a caret */
+.cursor-ring.is-text::before {
+  width: 2px;
+  height: 24px;
+  border-radius: 2px;
+  background: var(--accent);
+  border-color: transparent;
+  box-shadow: none;
+}
+
+/* click */
+.cursor-ring.is-down::before {
+  transform: scale(0.78);
+}
+
+@media (hover: none), (pointer: coarse) {
+  .cursor-dot,
+  .cursor-ring {
+    display: none;
+  }
+}
