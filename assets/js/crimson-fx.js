@@ -132,6 +132,7 @@
       ctx.clearRect(0, 0, w, h);
 
       var light = isLight();
+      var doom = docEl.hasAttribute('data-doom');
       var i;
       var j;
       var p;
@@ -180,9 +181,13 @@
           if (d >= LINK) continue;
           a = (1 - d / LINK) * (light ? 0.16 : 0.25);
           if (p.cyan || q.cyan) {
-            ctx.strokeStyle = 'rgba(0, 240, 255, ' + (a * 1.05).toFixed(3) + ')';
+            ctx.strokeStyle = doom
+              ? 'rgba(201, 255, 61, ' + (a * 1.05).toFixed(3) + ')'
+              : 'rgba(0, 240, 255, ' + (a * 1.05).toFixed(3) + ')';
           } else {
-            ctx.strokeStyle = 'rgba(245, 40, 63, ' + a.toFixed(3) + ')';
+            ctx.strokeStyle = doom
+              ? 'rgba(45, 255, 133, ' + a.toFixed(3) + ')'
+              : 'rgba(245, 40, 63, ' + a.toFixed(3) + ')';
           }
           ctx.beginPath();
           ctx.moveTo(p.x, p.y);
@@ -201,7 +206,9 @@
           d = Math.sqrt(dx * dx + dy * dy);
           if (d >= LINK_POINTER) continue;
           a = (1 - d / LINK_POINTER) * (light ? 0.32 : 0.46);
-          ctx.strokeStyle = 'rgba(0, 240, 255, ' + a.toFixed(3) + ')';
+          ctx.strokeStyle = doom
+            ? 'rgba(201, 255, 61, ' + a.toFixed(3) + ')'
+            : 'rgba(0, 240, 255, ' + a.toFixed(3) + ')';
           ctx.beginPath();
           ctx.moveTo(p.x, p.y);
           ctx.lineTo(px, py);
@@ -213,9 +220,17 @@
       for (i = 0; i < pts.length; i++) {
         p = pts[i];
         if (p.cyan) {
-          ctx.fillStyle = light ? 'rgba(0, 150, 170, 0.85)' : 'rgba(0, 240, 255, 0.9)';
+          ctx.fillStyle = doom
+            ? 'rgba(201, 255, 61, 0.95)'
+            : light
+              ? 'rgba(0, 150, 170, 0.85)'
+              : 'rgba(0, 240, 255, 0.9)';
         } else {
-          ctx.fillStyle = light ? 'rgba(194, 22, 44, 0.8)' : 'rgba(255, 92, 114, 0.9)';
+          ctx.fillStyle = doom
+            ? 'rgba(109, 255, 168, 0.9)'
+            : light
+              ? 'rgba(194, 22, 44, 0.8)'
+              : 'rgba(255, 92, 114, 0.9)';
         }
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
@@ -277,7 +292,7 @@
     if (window.MutationObserver) {
       new MutationObserver(function () {
         if (!raf) draw();
-      }).observe(docEl, { attributes: true, attributeFilter: ['data-bs-theme'] });
+      }).observe(docEl, { attributes: true, attributeFilter: ['data-bs-theme', 'data-doom'] });
     }
     if (mqLight.addEventListener) {
       mqLight.addEventListener('change', function () {

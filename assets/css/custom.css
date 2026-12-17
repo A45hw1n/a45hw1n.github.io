@@ -470,6 +470,12 @@ samp {
   box-shadow: 0 0 0 3px rgba(245, 40, 63, 0.12);
 }
 
+/* Footer credit line removed in every theme (layout itself is the theme's):
+   only "© <year> A45hw1n. Some rights reserved." stays. */
+#tail-wrapper footer[aria-label='Site Info'] > p:nth-of-type(2) {
+  display: none;
+}
+
 /* --------------------------------------------------------------------------
    5. Hero
    -------------------------------------------------------------------------- */
@@ -2548,3 +2554,1180 @@ html.cmdk-open body {
    when the OS asks for reduced motion - that flag was freezing the theme.
    Typing / counters / scroll reveal can still be turned off in crimson-fx.js
    with RESPECT_REDUCED_MOTION = true. */
+
+/* --------------------------------------------------------------------------
+   15. DOOM mode - fourth theme (html[data-doom])
+   Blackened iron + emerald aura + acid-lime signal. Activated by
+   /assets/js/doom-theme.js, which always keeps data-bs-theme="dark" while
+   data-doom is present. Every rule here is scoped to :root[data-doom], so
+   Light / Dark / System are untouched. Palette:
+     emerald #2dff85  |  mint #86ffb5  |  acid #c9ff3d  |  bone #eef7e9
+   -------------------------------------------------------------------------- */
+
+:root[data-doom][data-bs-theme='dark'] {
+  --doom-emerald: #2dff85;
+  --doom-mint: #86ffb5;
+  --doom-acid: #c9ff3d;
+  --doom-bone: #eef7e9;
+
+  --accent: #2dff85;
+  --accent-bright: #86ffb5;
+  --accent-soft: rgba(45, 255, 133, 0.12);
+  --accent-line: rgba(45, 255, 133, 0.42);
+  --grad-accent: linear-gradient(96deg, #9dffc4 0%, #2dff85 48%, #c9ff3d 100%);
+
+  --main-bg: #040805;
+  --mask-bg: #0c1610;
+  --main-border-color: rgba(140, 255, 180, 0.11);
+  --text-color: #b9cbbd;
+  --text-muted-color: #7f9787;
+  --text-muted-highlight-color: #d3e4d5;
+  --heading-color: #eef7e9;
+  --label-color: #9bb09e;
+  --blockquote-border-color: var(--accent-line);
+  --blockquote-text-color: #93aa98;
+  --link-color: #62ffa2;
+  --link-underline-color: rgba(98, 255, 162, 0.3);
+  --button-bg: #08110c;
+  --btn-border-color: rgba(140, 255, 180, 0.14);
+  --card-bg: #08110b;
+  --card-header-bg: rgba(130, 255, 170, 0.05);
+  --card-hover-bg: #0e1d14;
+  --card-shadow: inset 0 1px 0 rgba(190, 255, 205, 0.06),
+    0 18px 44px -26px rgba(0, 0, 0, 0.95);
+  --img-bg: radial-gradient(circle, #0c1a11 0%, #050a07 100%);
+  --shimmer-bg: transparent;
+  --sidebar-bg: #050a07;
+  --sidebar-border-color: rgba(110, 255, 160, 0.1);
+  --sidebar-hover-bg: rgba(75, 255, 145, 0.07);
+  --sidebar-active-color: #f1fbef;
+  --sidebar-muted-color: #7d9484;
+  --sidebar-btn-bg: rgba(80, 255, 150, 0.07);
+  --sidebar-btn-color: #80a089;
+  --site-title-color: #f0f8ec;
+  --site-subtitle-color: #7c9684;
+  --avatar-border-color: rgba(45, 255, 133, 0.65);
+  --topbar-bg: rgba(4, 8, 6, 0.78);
+  --topbar-text-color: #bfd2c2;
+  --search-border-color: rgba(120, 255, 170, 0.18);
+  --search-icon-color: #7f9c88;
+  --input-focus-border-color: rgba(45, 255, 133, 0.6);
+  --menu-bg: #08110c;
+  --menu-border-color: rgba(120, 255, 170, 0.18);
+  --menu-shadow-color: rgba(0, 0, 0, 0.6);
+  --menu-active-color: #86ffb5;
+  --menu-highlight-bg: rgba(80, 255, 150, 0.08);
+  --tag-border: rgba(130, 255, 170, 0.18);
+  --tag-hover: rgba(45, 255, 133, 0.16);
+  --tag-shadow: rgba(5, 20, 12, 0.7);
+  --search-tag-bg: #0a170f;
+  --highlight-bg-color: #050b07;
+  --inline-code-bg: rgba(45, 255, 133, 0.1);
+  --code-color: #c4d6c8;
+  --highlighter-rouge-color: #ccdfd0;
+  --highlight-lineno-color: #56705f;
+  --code-header-text-color: #9db7a3;
+  --code-header-muted-color: #1b3325;
+  --code-header-icon-color: #7c9b87;
+  --clipboard-checked-color: #6dffa8;
+  --filepath-text-color: #c4d6c8;
+  --timeline-color: rgba(130, 255, 170, 0.12);
+  --timeline-node-bg: #3f6b52;
+  --timeline-year-dot-color: rgba(130, 255, 170, 0.12);
+  --footnote-target-bg: rgba(45, 255, 133, 0.22);
+  --tb-odd-bg: #08130d;
+  --tb-even-bg: #060e09;
+  --tb-border-color: rgba(120, 255, 170, 0.12);
+  --categories-border: rgba(120, 255, 170, 0.14);
+  --categories-hover-bg: rgba(45, 255, 133, 0.08);
+  --categories-icon-hover-color: #86ffb5;
+  --kbd-wrap-color: rgba(120, 255, 170, 0.25);
+  --kbd-text-color: #d3e4d5;
+  --kbd-bg-color: #0a150e;
+  --checkbox-color: #2a4a36;
+  --checkbox-checked-color: #2dff85;
+  --btn-backtotop-color: #bfd2c2;
+  --btn-backtotop-border-color: rgba(120, 255, 170, 0.14);
+  --btn-patinator-text-color: #bfd2c2;
+  --btn-paginator-hover-color: #0e1d14;
+  --toc-highlight: #86ffb5;
+  --toc-popup-border-color: rgba(120, 255, 170, 0.16);
+  --dash-color: #34523e;
+  --prompt-text-color: rgba(214, 232, 218, 0.8);
+  --prompt-tip-bg: rgba(16, 74, 42, 0.55);
+  --prompt-tip-icon-color: #45ff98;
+  --prompt-info-bg: rgba(10, 52, 38, 0.7);
+  --prompt-info-icon-color: #57ffd0;
+  --prompt-warning-bg: rgba(52, 66, 8, 0.7);
+  --prompt-warning-icon-color: #d8ff5c;
+  --prompt-danger-bg: rgba(58, 28, 6, 0.72);
+  --prompt-danger-icon-color: #ffb347;
+  --btn-share-color: #80a089;
+  --btn-share-hover-color: #86ffb5;
+  --language-border-color: rgba(120, 255, 170, 0.14);
+
+  /* FX signal: cyan from Crimson Grid becomes acid lime here. */
+  --signal: #c9ff3d;
+  --signal-line: rgba(201, 255, 61, 0.38);
+  --signal-ink: #c9ff3d;
+  --signal-soft: rgba(201, 255, 61, 0.12);
+  --signal-glow: rgba(201, 255, 61, 0.45);
+  --easy-fg: #8dffc0;
+  --easy-bg: rgba(45, 255, 133, 0.16);
+  --easy-br: rgba(45, 255, 133, 0.5);
+  --medium-fg: #e0ff6e;
+  --medium-bg: rgba(201, 255, 61, 0.14);
+  --medium-br: rgba(201, 255, 61, 0.48);
+}
+
+/* ---- 15.0 Canvas / aura / base chrome ----------------------------------- */
+
+:root[data-doom] body {
+  background-color: #040805;
+  background-image:
+    radial-gradient(1100px 620px at 36% -12%, rgba(45, 255, 133, 0.17), transparent 62%),
+    radial-gradient(820px 520px at 98% -6%, rgba(201, 255, 61, 0.07), transparent 62%),
+    radial-gradient(900px 700px at 50% 115%, rgba(12, 120, 64, 0.16), transparent 65%),
+    repeating-linear-gradient(
+      135deg,
+      rgba(160, 255, 190, 0.018) 0,
+      rgba(160, 255, 190, 0.018) 1px,
+      transparent 1px,
+      transparent 10px
+    );
+  background-repeat: no-repeat, no-repeat, no-repeat, repeat;
+  background-attachment: fixed;
+}
+
+/* Slow-breathing green aura behind the content; the particle canvas sits in
+   the same negative layer so both are visible through each other. */
+:root[data-doom] body::after {
+  content: '';
+  position: fixed;
+  inset: -10%;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(34% 42% at 16% 26%, rgba(45, 255, 133, 0.14), transparent 70%),
+    radial-gradient(30% 38% at 84% 72%, rgba(201, 255, 61, 0.08), transparent 72%),
+    radial-gradient(46% 36% at 50% 104%, rgba(20, 184, 102, 0.13), transparent 72%);
+  animation: doom-aura-drift 18s ease-in-out infinite alternate;
+  will-change: transform, opacity;
+}
+
+@keyframes doom-aura-drift {
+  0% {
+    opacity: 0.78;
+    transform: translate3d(-2.5%, -1.5%, 0) scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: translate3d(1.5%, 2%, 0) scale(1.05);
+  }
+  100% {
+    opacity: 0.82;
+    transform: translate3d(3%, -2%, 0) scale(1.02);
+  }
+}
+
+:root[data-doom] ::selection {
+  background: rgba(45, 255, 133, 0.32);
+  color: #f4fff5;
+}
+
+:root[data-doom] * {
+  scrollbar-color: rgba(110, 255, 170, 0.24) transparent;
+}
+
+:root[data-doom] ::-webkit-scrollbar-thumb {
+  background: rgba(110, 255, 170, 0.24);
+  background-clip: content-box;
+}
+
+:root[data-doom] ::-webkit-scrollbar-thumb:hover {
+  background: rgba(130, 255, 180, 0.4);
+  background-clip: content-box;
+}
+
+/* ---- 15.1 Sidebar + theme switcher -------------------------------------- */
+
+:root[data-doom] #sidebar {
+  background: linear-gradient(180deg, #07110b 0%, #040906 100%);
+  border-right-color: rgba(110, 255, 160, 0.1);
+}
+
+:root[data-doom] #sidebar .site-title {
+  text-shadow: 0 0 28px rgba(45, 255, 133, 0.28);
+}
+
+:root[data-doom] #sidebar #avatar {
+  background: conic-gradient(
+    from 210deg,
+    #2dff85,
+    #c9ff3d,
+    #eaf8e5,
+    #0f9d58,
+    #2dff85
+  );
+  box-shadow: 0 0 28px -8px rgba(45, 255, 133, 0.6);
+}
+
+:root[data-doom] #sidebar ul li.nav-item.active a.nav-link {
+  background: linear-gradient(90deg, rgba(45, 255, 133, 0.18), rgba(201, 255, 61, 0.03));
+  box-shadow:
+    inset 2px 0 0 var(--accent),
+    0 0 28px -18px rgba(45, 255, 133, 0.9);
+}
+
+/* Doom logo: the default avatar stays hidden from first paint until
+   doom-theme.js swaps its src to /assets/img/avatar-doom.svg (the hooded
+   Doctor Doom-style mask), so no crimson logo flashes while hydrating. */
+:root[data-doom] #sidebar #avatar img[src$='avatar.png'] {
+  visibility: hidden;
+}
+
+/* Skull replaces the moon/sun/system icon on the theme button only while
+   Doom is active; Light / Dark / System keep Chirpy's own icons. */
+#sidebar .sidebar-bottom #mode-toggle > i[data-doom-icon] {
+  display: none;
+}
+
+:root[data-doom] #sidebar .sidebar-bottom #mode-toggle > i {
+  display: none !important;
+}
+
+:root[data-doom] #sidebar .sidebar-bottom #mode-toggle > i[data-doom-icon] {
+  display: block !important;
+  color: #86ffb5;
+  text-shadow: 0 0 12px rgba(45, 255, 133, 0.55);
+}
+
+/* ---- 15.2 Top bar + search pill ----------------------------------------- */
+
+/* No dark bar behind the top row / search: the green aura stays visible
+   right through the top bar and the search pill keeps its own thin border. */
+:root[data-doom] #topbar-wrapper {
+  border-bottom-color: rgba(110, 255, 160, 0.14);
+  background-color: transparent;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow: none;
+}
+
+/* No black slabs behind the footer or the Contents (TOC) column either:
+   the theme paints those with --main-bg / --topbar-bg, which reads as a
+   black rectangle over the moving emerald aura. Let the page show through. */
+:root[data-doom] footer {
+  background-color: transparent;
+}
+
+:root[data-doom] #toc-wrapper::before,
+:root[data-doom] #toc-wrapper::after,
+:root[data-doom] .toc-border-cover {
+  background: none;
+}
+
+:root[data-doom] #toc-bar {
+  background: transparent;
+}
+
+:root[data-doom] #topbar #search-input {
+  color: #d9ebdc;
+}
+
+:root[data-doom] #topbar #search-input::placeholder {
+  color: #7f9787;
+  opacity: 1;
+}
+
+:root[data-doom] #topbar search {
+  border-color: rgba(120, 255, 170, 0.18);
+  background: rgba(45, 255, 133, 0.04);
+}
+
+:root[data-doom] #topbar search:focus-within {
+  border-color: var(--accent-line);
+  box-shadow:
+    0 0 0 3px rgba(45, 255, 133, 0.14),
+    0 0 22px -10px rgba(45, 255, 133, 0.65);
+}
+
+/* ---- 15.3 Hero: emerald war-room panel ---------------------------------- */
+
+:root[data-doom] .hero {
+  border-color: rgba(120, 255, 170, 0.18);
+  background:
+    linear-gradient(
+      135deg,
+      rgba(22, 72, 44, 0.55) 0%,
+      rgba(8, 22, 14, 0.25) 42%,
+      rgba(5, 10, 7, 0) 72%
+    ),
+    linear-gradient(180deg, rgba(190, 255, 205, 0.055), rgba(255, 255, 255, 0)),
+    #07110b;
+  box-shadow:
+    inset 0 1px 0 rgba(200, 255, 210, 0.07),
+    0 34px 90px -52px rgba(45, 255, 133, 0.55);
+}
+
+:root[data-doom] .hero::before {
+  background: radial-gradient(
+    52% 62% at 26% 18%,
+    rgba(45, 255, 133, 0.28),
+    rgba(201, 255, 61, 0.05) 42%,
+    transparent 70%
+  );
+}
+
+:root[data-doom] .hero::after {
+  background-image:
+    linear-gradient(rgba(150, 255, 185, 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(150, 255, 185, 0.055) 1px, transparent 1px);
+}
+
+:root[data-doom] .hero-eyebrow {
+  border-color: rgba(120, 255, 170, 0.2);
+  background: rgba(45, 255, 133, 0.05);
+  color: #9fc0a7;
+}
+
+:root[data-doom] .hero-eyebrow .dot {
+  background: #86ffb5;
+  box-shadow:
+    0 0 0 3px rgba(45, 255, 133, 0.18),
+    0 0 14px rgba(45, 255, 133, 0.8);
+}
+
+:root[data-doom] .hero h1 .grad {
+  filter: drop-shadow(0 0 22px rgba(45, 255, 133, 0.28));
+}
+
+:root[data-doom] .btn-accent {
+  border-color: rgba(200, 255, 210, 0.35);
+  background: linear-gradient(96deg, #25e07a 0%, #57ff9c 48%, #c9ff3d 100%);
+  color: #03140a;
+  font-weight: 600;
+  box-shadow:
+    0 12px 30px -14px rgba(45, 255, 133, 0.85),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28);
+}
+
+:root[data-doom] .btn-accent:hover {
+  color: #021007;
+  box-shadow:
+    0 16px 34px -14px rgba(45, 255, 133, 0.95),
+    0 0 30px -12px rgba(201, 255, 61, 0.7),
+    inset 0 1px 0 rgba(255, 255, 255, 0.32);
+}
+
+:root[data-doom] .btn-ghost {
+  border-color: rgba(120, 255, 170, 0.2);
+  background: rgba(45, 255, 133, 0.03);
+  color: #c6dccb;
+}
+
+:root[data-doom] .btn-ghost:hover {
+  border-color: var(--accent-line);
+  background: rgba(45, 255, 133, 0.08);
+  color: #efffe9;
+}
+
+:root[data-doom] .hero-stats {
+  border-top-color: rgba(120, 255, 170, 0.14);
+}
+
+:root[data-doom] .hero-stats .num {
+  color: #e9f8e5;
+  text-shadow: 0 0 22px rgba(45, 255, 133, 0.32);
+}
+
+:root[data-doom] .hero-term {
+  border-color: rgba(120, 255, 170, 0.16);
+  background: linear-gradient(180deg, rgba(8, 20, 13, 0.88), rgba(3, 8, 5, 0.92));
+  box-shadow:
+    0 24px 60px -30px rgba(0, 0, 0, 0.95),
+    0 0 44px -24px rgba(45, 255, 133, 0.6),
+    inset 0 1px 0 rgba(200, 255, 210, 0.05);
+}
+
+:root[data-doom] .term-bar {
+  border-bottom-color: rgba(120, 255, 170, 0.12);
+  background: rgba(45, 255, 133, 0.04);
+}
+
+:root[data-doom] .term-bar span:nth-child(1) {
+  background: #2dff85;
+}
+
+:root[data-doom] .term-bar span:nth-child(2) {
+  background: #c9ff3d;
+}
+
+:root[data-doom] .term-bar span:nth-child(3) {
+  background: #d9e8d6;
+}
+
+:root[data-doom] .hero-term pre {
+  color: #b9d4c0;
+}
+
+:root[data-doom] .hero-term .p {
+  color: #62ffa2;
+}
+
+:root[data-doom] .hero-term .b {
+  color: #c9ff3d;
+}
+
+:root[data-doom] .hero-term .o {
+  color: #8fa998;
+}
+
+:root[data-doom] .hero-term .c {
+  color: #2dff85;
+}
+
+:root[data-doom] .hero-term .cursor {
+  background: var(--accent);
+  box-shadow: 0 0 12px rgba(45, 255, 133, 0.8);
+}
+
+:root[data-doom] .hero-scan {
+  background: repeating-linear-gradient(
+    180deg,
+    rgba(150, 255, 190, 0.055) 0,
+    rgba(150, 255, 190, 0.055) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+}
+
+:root[data-doom] .hero-scan::after {
+  background: linear-gradient(
+    180deg,
+    transparent,
+    rgba(45, 255, 133, 0.1) 42%,
+    rgba(201, 255, 61, 0.08) 62%,
+    transparent
+  );
+}
+
+:root[data-doom] .hero h1 .glitch::before {
+  color: var(--signal);
+  text-shadow: 0 0 16px rgba(201, 255, 61, 0.55);
+}
+
+:root[data-doom] .hero h1 .glitch::after {
+  color: var(--accent);
+  text-shadow: 0 0 16px rgba(45, 255, 133, 0.65);
+}
+
+/* ---- 15.4 Post grid cards ----------------------------------------------- */
+
+:root[data-doom] #post-list .post-card {
+  border-color: rgba(120, 255, 170, 0.13);
+  background: linear-gradient(180deg, #0a150e 0%, #07100a 100%);
+}
+
+:root[data-doom] #post-list .post-card:hover {
+  border-color: rgba(45, 255, 133, 0.55);
+  box-shadow:
+    0 28px 54px -28px rgba(0, 0, 0, 0.9),
+    0 0 0 1px rgba(45, 255, 133, 0.22),
+    0 0 52px -18px rgba(45, 255, 133, 0.6),
+    0 0 90px -40px rgba(201, 255, 61, 0.45);
+}
+
+:root[data-doom] #post-list .post-card-media::after {
+  background: linear-gradient(180deg, transparent 42%, rgba(3, 8, 5, 0.78) 100%);
+}
+
+:root[data-doom] #post-list .post-card-badge {
+  border-color: rgba(140, 255, 180, 0.22);
+  background: rgba(4, 12, 7, 0.62);
+  color: #e6f5e5;
+}
+
+:root[data-doom] #post-list .pin-badge {
+  color: #03140a;
+  font-weight: 700;
+  box-shadow: 0 0 22px -8px rgba(45, 255, 133, 0.9);
+}
+
+:root[data-doom] #post-list .post-card-meta i {
+  color: var(--accent);
+}
+
+:root[data-doom] #post-list .post-card:hover .post-card-title {
+  color: var(--accent-bright);
+}
+
+/* ---- 15.5 Pagination ----------------------------------------------------- */
+
+:root[data-doom] .pagination .page-link:hover {
+  border-color: var(--accent-line);
+  background: rgba(45, 255, 133, 0.06);
+  color: var(--heading-color);
+}
+
+:root[data-doom] .pagination .page-item.active .page-link {
+  border-color: transparent;
+  background: linear-gradient(96deg, #1fd877 0%, #7dffb0 55%, #c9ff3d 100%);
+  color: #03140a;
+  font-weight: 600;
+  box-shadow: 0 10px 26px -14px rgba(45, 255, 133, 0.9);
+}
+
+/* ---- 15.6 Article: prose, inline code, code blocks, tables -------------- */
+
+:root[data-doom] .content h2::before {
+  background: var(--grad-accent);
+  box-shadow: 0 0 12px rgba(45, 255, 133, 0.45);
+}
+
+:root[data-doom] .content blockquote {
+  border-left-color: var(--accent);
+  background: linear-gradient(90deg, rgba(45, 255, 133, 0.07), transparent 72%);
+  border-radius: 0 10px 10px 0;
+}
+
+:root[data-doom] .content img {
+  border-color: rgba(120, 255, 170, 0.16);
+}
+
+:root[data-doom] .content :not(pre):not(.highlight) > code {
+  border-color: rgba(45, 255, 133, 0.28);
+  background: var(--inline-code-bg);
+  color: #8dffbc;
+}
+
+:root[data-doom] .content div[class^='language-'] {
+  border-color: rgba(120, 255, 170, 0.16);
+  background: #050b07;
+  box-shadow:
+    inset 0 1px 0 rgba(190, 255, 205, 0.04),
+    0 18px 40px -30px rgba(0, 0, 0, 0.9);
+}
+
+:root[data-doom] .content div[class^='language-']::before {
+  background: linear-gradient(180deg, rgba(45, 255, 133, 0.85), rgba(45, 255, 133, 0) 78%);
+}
+
+:root[data-doom] .content div[class^='language-'] > .code-header {
+  border-bottom-color: rgba(120, 255, 170, 0.12);
+  background: rgba(45, 255, 133, 0.045);
+}
+
+:root[data-doom] .content div[class^='language-'] > .code-header span::after {
+  color: #8fb09a;
+}
+
+:root[data-doom] .content .table-wrapper table {
+  border-color: rgba(120, 255, 170, 0.14);
+}
+
+:root[data-doom] .content .table-wrapper thead th {
+  background: rgba(45, 255, 133, 0.07);
+  color: #cfe4d2;
+}
+
+/* ---- 15.7 Lists, archive hover, miscellaneous chrome -------------------- */
+
+:root[data-doom] .categories .card-header {
+  background: rgba(45, 255, 133, 0.05);
+}
+
+:root[data-doom] #archives li:hover {
+  background: rgba(45, 255, 133, 0.07);
+}
+
+:root[data-doom] #back-to-top:hover {
+  border-color: var(--accent-line);
+  color: var(--accent-bright);
+  box-shadow:
+    var(--card-shadow),
+    0 0 26px -12px rgba(45, 255, 133, 0.65);
+}
+
+/* ---- 15.8 Custom cursor: emerald dot + reticle, acid text caret --------- */
+
+:root[data-doom] .cursor-dot {
+  background: var(--accent);
+  box-shadow:
+    0 0 10px rgba(45, 255, 133, 0.9),
+    0 0 22px rgba(45, 255, 133, 0.55);
+}
+
+:root[data-doom] .cursor-ring::before {
+  border-color: rgba(45, 255, 133, 0.8);
+  box-shadow: 0 0 14px rgba(45, 255, 133, 0.25);
+}
+
+:root[data-doom] .cursor-ring.is-link::before {
+  border-color: var(--accent);
+  background: rgba(45, 255, 133, 0.12);
+}
+
+:root[data-doom] .cursor-ring.is-text::before {
+  border-color: transparent;
+  background: var(--signal);
+  box-shadow: 0 0 10px rgba(201, 255, 61, 0.6);
+}
+
+/* ---- 15.9 FX: badges, card glow, attack path, palette, progress --------- */
+
+:root[data-doom] .meta-pill {
+  border-color: rgba(140, 255, 180, 0.22);
+  background: rgba(4, 12, 7, 0.7);
+  color: #e7f6e7;
+}
+
+:root[data-doom] .meta-pill.diff-easy {
+  border-color: rgba(45, 255, 133, 0.5);
+  background: rgba(45, 255, 133, 0.16);
+  color: #8dffc0;
+}
+
+:root[data-doom] .meta-pill.diff-medium {
+  border-color: rgba(201, 255, 61, 0.48);
+  background: rgba(201, 255, 61, 0.14);
+  color: #e0ff6e;
+}
+
+:root[data-doom] .meta-pill.diff-hard {
+  border-color: transparent;
+  background: linear-gradient(96deg, #1ed877 0%, #a8ff5c 100%);
+  color: #03140a;
+  font-weight: 700;
+  text-shadow: none;
+  box-shadow: 0 0 18px -6px rgba(45, 255, 133, 0.85);
+}
+
+:root[data-doom] .meta-pill.diff-insane {
+  border-color: rgba(201, 255, 61, 0.6);
+  background: linear-gradient(96deg, #10b862 0%, #45ff98 42%, #0f9d58 66%, #d2ff4a 100%);
+  color: #03140a;
+  font-weight: 700;
+  text-shadow: none;
+  box-shadow:
+    0 0 18px -6px rgba(45, 255, 133, 0.85),
+    0 0 16px -8px rgba(201, 255, 61, 0.8);
+}
+
+:root[data-doom] .post-badges {
+  --page-pill-bg: rgba(45, 255, 133, 0.06);
+  --page-pill-br: rgba(140, 255, 180, 0.24);
+  --page-pill-fg: #d2e5d5;
+}
+
+:root[data-doom] .post-badges .meta-pill {
+  border-color: var(--page-pill-br);
+  background: var(--page-pill-bg);
+  color: var(--page-pill-fg);
+}
+
+:root[data-doom] .post-badges .meta-pill.os i {
+  color: var(--accent);
+}
+
+:root[data-doom] .post-badges .meta-pill.diff-easy {
+  border-color: rgba(45, 255, 133, 0.5);
+  background: rgba(45, 255, 133, 0.14);
+  color: #8dffc0;
+}
+
+:root[data-doom] .post-badges .meta-pill.diff-medium {
+  border-color: rgba(201, 255, 61, 0.48);
+  background: rgba(201, 255, 61, 0.12);
+  color: #e0ff6e;
+}
+
+:root[data-doom] .post-badges .meta-pill.diff-hard {
+  border-color: transparent;
+  background: linear-gradient(96deg, #1ed877 0%, #a8ff5c 100%);
+  color: #03140a;
+  font-weight: 700;
+  text-shadow: none;
+  box-shadow: 0 0 18px -6px rgba(45, 255, 133, 0.85);
+}
+
+:root[data-doom] .post-badges .meta-pill.diff-insane {
+  border-color: rgba(201, 255, 61, 0.6);
+  background: linear-gradient(96deg, #10b862 0%, #45ff98 42%, #0f9d58 66%, #d2ff4a 100%);
+  color: #03140a;
+  font-weight: 700;
+  text-shadow: none;
+  box-shadow:
+    0 0 18px -6px rgba(45, 255, 133, 0.85),
+    0 0 16px -8px rgba(201, 255, 61, 0.8);
+}
+
+/* Hover spotlight on post cards: emerald + acid instead of crimson + cyan.
+   Must be html[data-doom].fx-tilt (not ':root[data-doom] html.fx-tilt',
+   which can never match because <html> is :root itself). */
+html[data-doom].fx-tilt #post-list .post-card::before {
+  background: radial-gradient(
+    340px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(201, 255, 61, 0.11),
+    rgba(45, 255, 133, 0.15) 38%,
+    transparent 70%
+  );
+}
+
+/* Any residual hover glow on the tilted card (the base rule uses crimson). */
+html[data-doom].fx-tilt #post-list .post-card:hover {
+  box-shadow:
+    0 28px 54px -28px rgba(0, 0, 0, 0.9),
+    0 0 0 1px rgba(45, 255, 133, 0.24),
+    0 0 52px -18px rgba(45, 255, 133, 0.62),
+    0 0 90px -40px rgba(201, 255, 61, 0.45);
+}
+
+:root[data-doom] .attack-path {
+  border-color: rgba(120, 255, 170, 0.16);
+  background:
+    linear-gradient(
+      180deg,
+      rgba(45, 255, 133, 0.1),
+      rgba(255, 255, 255, 0.012) 45%,
+      rgba(201, 255, 61, 0.055)
+    ),
+    #060d08;
+  box-shadow:
+    inset 0 1px 0 rgba(190, 255, 205, 0.04),
+    0 20px 46px -34px rgba(0, 0, 0, 0.9);
+}
+
+:root[data-doom] .attack-path::before {
+  background: linear-gradient(180deg, var(--accent), var(--signal));
+}
+
+:root[data-doom] .ap-label {
+  color: #86ffb5;
+}
+
+:root[data-doom] .ap-node {
+  border-color: rgba(45, 255, 133, 0.28);
+  background: rgba(45, 255, 133, 0.07);
+}
+
+:root[data-doom] .ap-node:hover {
+  border-color: var(--accent-line);
+}
+
+:root[data-doom] .ap-idx {
+  background: rgba(45, 255, 133, 0.16);
+  color: #86ffb5;
+}
+
+:root[data-doom] .ap-node:last-child {
+  border-color: var(--signal-line);
+  background: linear-gradient(180deg, rgba(201, 255, 61, 0.13), rgba(45, 255, 133, 0.035));
+  color: var(--heading-color);
+}
+
+:root[data-doom] .ap-node:last-child .ap-idx {
+  background: rgba(201, 255, 61, 0.17);
+  color: var(--signal-ink);
+}
+
+:root[data-doom] .ap-node:not(:last-child)::after {
+  color: var(--signal-ink);
+}
+
+:root[data-doom] .cmdk-backdrop {
+  background: rgba(2, 6, 4, 0.78);
+}
+
+:root[data-doom] .cmdk-panel {
+  border-color: rgba(45, 255, 133, 0.38);
+  background:
+    linear-gradient(180deg, rgba(190, 255, 205, 0.06), rgba(255, 255, 255, 0) 34%),
+    #07110b;
+  box-shadow:
+    0 40px 90px -30px rgba(0, 0, 0, 0.95),
+    0 0 0 1px rgba(201, 255, 61, 0.06),
+    0 0 64px -26px rgba(45, 255, 133, 0.6);
+}
+
+:root[data-doom] .cmdk-head {
+  border-bottom-color: rgba(120, 255, 170, 0.12);
+  background: rgba(45, 255, 133, 0.03);
+}
+
+:root[data-doom] .cmdk-prompt {
+  color: #6dffa8;
+}
+
+:root[data-doom] .cmdk-input {
+  color: #eef8ea;
+  caret-color: var(--signal);
+}
+
+:root[data-doom] .cmdk-input::placeholder {
+  color: #64806c;
+}
+
+:root[data-doom] .cmdk-kbd {
+  border-color: rgba(140, 255, 180, 0.18);
+  background: rgba(45, 255, 133, 0.05);
+  color: #93ab98;
+}
+
+:root[data-doom] .cmdk-link {
+  color: #bfd3c3;
+}
+
+:root[data-doom] .cmdk-link:hover,
+:root[data-doom] .cmdk-link:focus,
+:root[data-doom] .cmdk-link:focus-visible {
+  color: #f4fff5;
+}
+
+:root[data-doom] .cmdk-item.is-active .cmdk-link {
+  border-color: rgba(45, 255, 133, 0.36);
+  background: linear-gradient(90deg, rgba(45, 255, 133, 0.17), rgba(201, 255, 61, 0.08));
+  color: #f2fbef;
+}
+
+:root[data-doom] .cmdk-idx {
+  color: #5f7c69;
+}
+
+:root[data-doom] .cmdk-item.is-active .cmdk-idx {
+  color: var(--signal);
+}
+
+:root[data-doom] .cmdk-title {
+  color: #eef8ea;
+}
+
+:root[data-doom] .cmdk-title mark,
+:root[data-doom] .cmdk-snippet mark {
+  background: rgba(201, 255, 61, 0.18);
+  color: var(--signal);
+}
+
+:root[data-doom] .cmdk-sub {
+  color: #8ba792;
+}
+
+:root[data-doom] .cmdk-snippet {
+  color: #708b78;
+}
+
+:root[data-doom] .cmdk-go {
+  color: var(--signal);
+}
+
+:root[data-doom] .cmdk-empty {
+  color: #8ba792;
+}
+
+:root[data-doom] .cmdk-foot {
+  border-top-color: rgba(120, 255, 170, 0.12);
+  background: rgba(0, 0, 0, 0.28);
+  color: #708b78;
+}
+
+:root[data-doom] .cmdk-foot kbd {
+  border-color: rgba(140, 255, 180, 0.18);
+  background: rgba(45, 255, 133, 0.05);
+  color: #bfd3c3;
+}
+
+:root[data-doom] .cmdk-count {
+  color: #8ba792;
+}
+
+:root[data-doom] #reading-progress .rp-fill {
+  background: linear-gradient(90deg, #19d878 0%, #69ffa6 42%, #c9ff3d 100%);
+  box-shadow:
+    0 0 10px rgba(45, 255, 133, 0.7),
+    0 0 14px rgba(201, 255, 61, 0.55);
+}
+
+/* --------------------------------------------------------------------------
+   16. Doom launcher - floating "Doom Mode" button (every theme)
+   Doom is no longer inside the Light / Dark / System dropdown. It lives in
+   this fixed, glowing pill at the bottom-right of every page (injected by
+   doom-theme.js as <button id="doom-fab">), so first-time visitors see it
+   and can flip the theme on / off with one click. Light / Dark / System in
+   the dropdown still work; choosing one of them leaves Doom automatically.
+   -------------------------------------------------------------------------- */
+
+/* Make room for the pill: lift Chirpy's back-to-top button above it. */
+#back-to-top {
+  bottom: 6.4rem;
+}
+
+.doom-fab {
+  --fab-emerald: #2dff85;
+  --fab-mint: #86ffb5;
+  --fab-acid: #c9ff3d;
+  --fab-ink: #03140a;
+  position: fixed;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  z-index: 1040;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin: 0;
+  padding: 0.55rem 0.9rem 0.55rem 0.6rem;
+  border: 1px solid rgba(45, 255, 133, 0.55);
+  border-radius: 999px;
+  background:
+    linear-gradient(
+      118deg,
+      rgba(45, 255, 133, 0.2) 0%,
+      rgba(201, 255, 61, 0.07) 46%,
+      rgba(4, 12, 7, 0.94) 100%
+    ),
+    #05100a;
+  color: #eafff1;
+  font-family: var(--font-mono);
+  text-align: left;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow:
+    0 18px 44px -18px rgba(0, 0, 0, 0.85),
+    inset 0 0 0 1px rgba(4, 12, 7, 0.6),
+    0 0 24px -9px rgba(45, 255, 133, 0.65);
+  animation: doom-fab-throb 2.8s ease-in-out infinite;
+  transition:
+    transform 0.22s ease,
+    border-color 0.22s ease,
+    background-color 0.22s ease;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+/* one expanding acid-green ring to pull the eye */
+.doom-fab::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  border: 1px solid rgba(201, 255, 61, 0.65);
+  opacity: 0;
+  pointer-events: none;
+  animation: doom-fab-ring 2.8s ease-out infinite;
+}
+
+@keyframes doom-fab-throb {
+  0%,
+  100% {
+    box-shadow:
+      0 18px 44px -18px rgba(0, 0, 0, 0.85),
+      inset 0 0 0 1px rgba(4, 12, 7, 0.6),
+      0 0 22px -12px rgba(45, 255, 133, 0.55);
+  }
+  50% {
+    box-shadow:
+      0 18px 44px -18px rgba(0, 0, 0, 0.85),
+      inset 0 0 0 1px rgba(4, 12, 7, 0.6),
+      0 0 30px -6px rgba(45, 255, 133, 0.9),
+      0 0 48px -14px rgba(201, 255, 61, 0.75);
+  }
+}
+
+@keyframes doom-fab-ring {
+  0% {
+    opacity: 0.7;
+    transform: scale(1, 1);
+  }
+  65%,
+  100% {
+    opacity: 0;
+    transform: scale(1.13, 1.32);
+  }
+}
+
+.doom-fab-icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 2.35rem;
+  height: 2.35rem;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 32% 28%,
+    #c9ffe0 0%,
+    #86ffb5 16%,
+    #2dff85 40%,
+    #0f8a50 72%,
+    #062416 100%
+  );
+  color: var(--fab-ink);
+  font-size: 1rem;
+  box-shadow:
+    0 0 0 2px rgba(4, 12, 7, 0.9),
+    0 0 18px -2px rgba(45, 255, 133, 0.85),
+    inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.doom-fab-icon i {
+  filter: drop-shadow(0 1px 0 rgba(255, 255, 255, 0.35));
+}
+
+.doom-fab-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.28rem;
+  min-width: 0;
+}
+
+.doom-fab-title {
+  font-family: var(--font-display);
+  font-size: 0.86rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  background: linear-gradient(96deg, #eafff2 0%, #86ffb5 44%, #c9ff3d 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+.doom-fab-sub {
+  font-size: 0.56rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #93b89d;
+  white-space: nowrap;
+}
+
+.doom-fab-switch {
+  position: relative;
+  flex: 0 0 auto;
+  width: 2.05rem;
+  height: 1.1rem;
+  margin-left: 0.1rem;
+  border: 1px solid rgba(140, 255, 180, 0.34);
+  border-radius: 999px;
+  background: rgba(3, 10, 6, 0.88);
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.65);
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.doom-fab-knob {
+  position: absolute;
+  top: 50%;
+  left: 0.16rem;
+  width: 0.72rem;
+  height: 0.72rem;
+  border-radius: 50%;
+  background: #5e7a6a;
+  transform: translateY(-50%);
+  transition:
+    left 0.25s ease,
+    background 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.doom-fab:hover {
+  transform: translateY(-3px) scale(1.02);
+  border-color: rgba(201, 255, 61, 0.85);
+}
+
+.doom-fab:hover .doom-fab-icon {
+  transform: rotate(-8deg) scale(1.07);
+  box-shadow:
+    0 0 0 2px rgba(4, 12, 7, 0.9),
+    0 0 22px -1px rgba(201, 255, 61, 0.85),
+    inset 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+
+.doom-fab:active {
+  transform: translateY(-1px) scale(0.985);
+}
+
+.doom-fab:focus-visible {
+  outline: 2px solid var(--fab-acid);
+  outline-offset: 3px;
+}
+
+/* Doom is ON: lime knob, acid border, brighter sub-label. */
+.doom-fab.is-on {
+  border-color: rgba(201, 255, 61, 0.8);
+}
+
+.doom-fab.is-on .doom-fab-switch {
+  border-color: rgba(201, 255, 61, 0.62);
+  background: rgba(45, 255, 133, 0.24);
+}
+
+.doom-fab.is-on .doom-fab-knob {
+  left: calc(100% - 0.88rem);
+  background: linear-gradient(135deg, #86ffb5, #c9ff3d);
+  box-shadow: 0 0 10px rgba(201, 255, 61, 0.95);
+}
+
+.doom-fab.is-on .doom-fab-sub {
+  color: #c9ff3d;
+}
+
+.doom-fab.is-on::before {
+  animation-duration: 1.9s;
+}
+
+/* On Doom the pill lives in the same emerald world as the page; keep it
+   slightly quieter than the "enter" call-to-action but still glowing. */
+:root[data-doom] .doom-fab {
+  background:
+    linear-gradient(
+      118deg,
+      rgba(45, 255, 133, 0.24) 0%,
+      rgba(201, 255, 61, 0.1) 48%,
+      rgba(4, 16, 9, 0.94) 100%
+    ),
+    #06130c;
+  border-color: rgba(201, 255, 61, 0.72);
+}
+
+@media (max-width: 575.98px) {
+  #back-to-top {
+    right: 0.9rem;
+    bottom: 5.6rem;
+  }
+
+  .doom-fab {
+    right: 0.9rem;
+    bottom: 0.9rem;
+    gap: 0.55rem;
+    padding: 0.45rem 0.72rem 0.45rem 0.45rem;
+  }
+
+  .doom-fab-icon {
+    width: 2rem;
+    height: 2rem;
+    font-size: 0.85rem;
+  }
+
+  .doom-fab-title {
+    font-size: 0.74rem;
+  }
+
+  .doom-fab-sub {
+    font-size: 0.5rem;
+  }
+
+  .doom-fab-switch {
+    width: 1.8rem;
+    height: 1rem;
+  }
+}
+
+@media print {
+  .doom-fab {
+    display: none !important;
+  }
+}

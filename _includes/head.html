@@ -119,6 +119,9 @@
 
   <script src="{{ '/assets/js/dist/theme.min.js' | relative_url }}"></script>
 
+  <!-- Doom mode: restores the saved fourth theme before the first paint -->
+  <script src="{{ '/assets/js/doom-theme.js' | relative_url }}"></script>
+
   {% include js-selector.html lang=lang %}
 
   {% if jekyll.environment == 'production' %}
