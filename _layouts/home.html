@@ -47,7 +47,10 @@ layout: default
 {% endif %}
 
 {% if paginator.page == 1 %}
-  <section class="hero">
+  <section class="hero" data-hero>
+    <canvas class="hero-net" aria-hidden="true"></canvas>
+    <div class="hero-scan" aria-hidden="true"></div>
+
     <div class="hero-copy">
       <p class="hero-eyebrow">
         <span class="dot"></span>
@@ -56,7 +59,7 @@ layout: default
 
       <h1>
         Writeups and Notes<br>
-        <span class="grad">documented.</span>
+        <span class="glitch" data-text="documented."><span class="grad">documented.</span></span>
       </h1>
 
       <p class="hero-sub">
@@ -74,15 +77,15 @@ layout: default
 
       <ul class="hero-stats">
         <li>
-          <span class="num">{{ site.posts | size }}</span>
+          <span class="num" data-count="{{ site.posts | size }}">{{ site.posts | size }}</span>
           <span class="lbl">Writeups</span>
         </li>
         <li>
-          <span class="num">{{ site.categories | size }}</span>
+          <span class="num" data-count="{{ site.categories | size }}">{{ site.categories | size }}</span>
           <span class="lbl">Categories</span>
         </li>
         <li>
-          <span class="num">{{ site.tags | size }}</span>
+          <span class="num" data-count="{{ site.tags | size }}">{{ site.tags | size }}</span>
           <span class="lbl">Tags</span>
         </li>
       </ul>
@@ -90,9 +93,9 @@ layout: default
 
     <div class="hero-term" aria-hidden="true">
       <div class="term-bar"><span></span><span></span><span></span></div>
-      <pre><span class="p">a45hw1n@root</span>:<span class="b">~</span>$ whoami
+      <pre data-typed><span class="p">a45hw1n@root</span>:<span class="b">~</span>$ <span class="cmd">whoami</span>
 <span class="o">> Aashwin Sharma</span>
-<span class="p">a45hw1n@root</span>:<span class="b">~</span>$ cat nerdy.txt
+<span class="p">a45hw1n@root</span>:<span class="b">~</span>$ <span class="cmd">cat nerdy.txt</span>
 <span class="o">> Active Directory</span>
 <span class="o">> CobaltStrike</span>
 <span class="o">> Malware Development</span>
@@ -103,7 +106,8 @@ layout: default
 
 <div id="post-list" class="post-grid">
   {% for post in posts %}
-    <article class="post-card">
+    {% assign meta = site.data.post_meta[post.url] %}
+    <article class="post-card" data-url="{{ post.url }}" data-tilt data-reveal>
       <a href="{{ post.url | relative_url }}" class="post-card-link">
         {% assign lqip_attr = nil %}
         {% if post.image %}
@@ -147,6 +151,20 @@ layout: default
               decoding="async"
               {{ lqip_attr }}
             >
+            {% if meta %}
+              <div class="post-card-flags">
+                {% if meta.difficulty %}
+                  <span class="meta-pill diff diff-{{ meta.difficulty }}">{{ meta.difficulty }}</span>
+                {% endif %}
+                {% if meta.os.first %}
+                  {% for o in meta.os %}
+                    <span class="meta-pill os os-{{ o }}"><i class="fab fa-{{ o }}" aria-hidden="true"></i>{{ o }}</span>
+                  {% endfor %}
+                {% elsif meta.os %}
+                  <span class="meta-pill os os-{{ meta.os }}"><i class="fab fa-{{ meta.os }}" aria-hidden="true"></i>{{ meta.os }}</span>
+                {% endif %}
+              </div>
+            {% endif %}
             {% if post.categories.size > 0 %}
               <span class="post-card-badge">{{ post.categories | last }}</span>
             {% endif %}

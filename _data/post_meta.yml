@@ -1,0 +1,372 @@
+# Per-post metadata powering the home-card badges, the post-page badges and
+# the attack-path diagram. Key = the post URL path (permalink /posts/:title/).
+#
+#   difficulty : easy | medium | hard | insane       (omit to hide the pill)
+#   os         : windows | linux | [windows, linux]  (omit to hide the pill)
+#   chain      : attack-path nodes shown on the post page (omit to hide the diagram)
+#
+# Edit freely - this file is the single source of truth for all three.
+#
+# Seeded automatically from each writeup's own tags and intro text. The chain is
+# a short summary of the box's path; refine any entry to match the exact steps.
+"/posts/bounty-hunter-htb/":
+  difficulty: easy
+  os: linux
+  chain: [Foothold, XXE, Root]
+
+"/posts/FusionCorp-thm/":
+  difficulty: hard
+  os: windows
+  chain: [Foothold, Backup Operators, Domain Admin]
+
+"/posts/Ra2-thm/":
+  difficulty: hard
+  os: windows
+  chain: [Foothold, DNS Abuse, GodPotato, SYSTEM]
+
+"/posts/tombwatcher-htb/":
+  difficulty: medium
+  os: windows
+  chain: [Foothold, Deleted AD Objects, ADCS, Domain Admin]
+
+"/posts/heist-htb/":
+  difficulty: easy
+  os: windows
+  chain: [Foothold, Password Spray, RID Brute, Domain Admin]
+
+"/posts/escape-htb/":
+  difficulty: medium
+  os: windows
+  chain: [Foothold, ADCS, MSSQL, Domain Admin]
+
+"/posts/bastard-htb/":
+  difficulty: medium
+  os: windows
+  chain: [Foothold, CMS, Drupal, SYSTEM]
+
+"/posts/cicada-htb/":
+  difficulty: easy
+  os: windows
+  chain: [Foothold, Backup Operators, Domain Admin]
+
+"/posts/voleur-htb/":
+  difficulty: medium
+  os: windows
+  chain: [Foothold, WSL, Deleted AD Objects, Domain Admin]
+
+"/posts/manager-htb/":
+  difficulty: medium
+  os: windows
+  chain: [Foothold, ADCS, MSSQL, Domain Admin]
+
+"/posts/authority-htb/":
+  difficulty: medium
+  os: windows
+  chain: [Foothold, ADCS, Smartcard Login, Domain Admin]
+
+"/posts/certified-htb/":
+  difficulty: medium
+  os: windows
+  chain: [Foothold, ADCS, RID Brute, Domain Admin]
+
+"/posts/escapetwo-htb/":
+  difficulty: easy
+  os: windows
+  chain: [Foothold, ADCS, MSSQL, Domain Admin]
+
+"/posts/grandpa-htb/":
+  difficulty: easy
+  os: windows
+  chain: [Foothold, Buffer Overflow, GodPotato, SYSTEM]
+
+"/posts/retro-vl/":
+  difficulty: easy
+  os: windows
+  chain: [Foothold, ADCS, ESC1, Domain Admin]
+
+"/posts/retro2-vl/":
+  difficulty: easy
+  os: windows
+  chain: [Foothold, ZeroLogon, RID Brute, Domain Admin]
+
+"/posts/croccCrew-thm/":
+  difficulty: insane
+  os: windows
+  chain: [Foothold, RID Brute, Password Spray, Domain Admin]
+
+"/posts/scrambled-htb/":
+  difficulty: medium
+  os: windows
+  chain: [Foothold, dnSpy, GodPotato, Domain Admin]
+
+"/posts/Redelegate-vl/":
+  difficulty: hard
+  os: windows
+  chain: [Foothold, Constrained Deleg., RID Brute, Domain Admin]
+
+"/posts/soupedecode1-thm/":
+  difficulty: easy
+  os: windows
+  chain: [Foothold, Kerberoast, Password Spray, Domain Admin]
+
+"/posts/Access-htb/":
+  difficulty: easy
+  os: windows
+  chain: [Foothold, FTP, DPAPI, SYSTEM]
+
+"/posts/sendai-vl/":
+  difficulty: medium
+  os: windows
+  chain: [Foothold, gMSA, RID Brute, Domain Admin]
+
+"/posts/vintage-htb/":
+  difficulty: hard
+  os: windows
+  chain: [Foothold, RID Brute, Password Reset, Domain Admin]
+
+"/posts/delegate-vl/":
+  difficulty: medium
+  os: windows
+  chain: [Foothold, Unconstrained Deleg., TrustedToAuth, Domain Admin]
+
+"/posts/yotj-thm/":
+  os: linux
+  chain: [Foothold, DirtySock, Root]
+
+"/posts/baby-vl/":
+  difficulty: easy
+  os: windows
+  chain: [Foothold, Password Spray, Backup Operators, Domain Admin]
+
+"/posts/ollie-thm/":
+  difficulty: medium
+  os: linux
+  chain: [Foothold, phpIPAM, Root]
+
+"/posts/smol-thm/":
+  difficulty: medium
+  os: linux
+  chain: [Foothold, LFI, WordPress, Root]
+
+"/posts/soccer-htb/":
+  difficulty: easy
+  os: linux
+  chain: [Foothold, File Manager, doas, Root]
+
+"/posts/signed-htb/":
+  difficulty: medium
+  os: windows
+  chain: [Foothold, NTLM Relay, MSSQL, Domain Admin]
+
+"/posts/breach-vl/":
+  difficulty: medium
+  os: windows
+  chain: [Foothold, Phishing, Silver Ticket, Domain Admin]
+
+"/posts/shibuya-vl/":
+  difficulty: hard
+  os: windows
+  chain: [Foothold, Cross Session Relay, NTLM Relay, Domain Admin]
+
+"/posts/darkzero-htb/":
+  difficulty: hard
+  os: windows
+  chain: [Foothold, Linked Server, DCSync, Domain Admin]
+
+"/posts/nanocorp-htb/":
+  difficulty: hard
+  os: windows
+  chain: [Foothold, NTLM Relay, ZIP Exploit, Domain Admin]
+
+"/posts/avengers-thm/":
+  difficulty: easy
+  os: linux
+  chain: [Foothold, SQLi, FTP, Root]
+
+"/posts/inferno-thm/":
+  difficulty: medium
+  os: linux
+  chain: [Foothold, Sudo tee, crontab, Root]
+
+"/posts/phantom-vl/":
+  difficulty: medium
+  os: windows
+  chain: [Foothold, RBCD, RID Brute, Domain Admin]
+
+"/posts/search-htb/":
+  difficulty: hard
+  os: windows
+  chain: [Foothold, RID Brute, gMSA, Domain Admin]
+
+"/posts/querier-htb/":
+  difficulty: medium
+  os: windows
+  chain: [Foothold, GPO Abuse, UNC Path Injection, Domain Admin]
+
+"/posts/timelapse-htb/":
+  difficulty: easy
+  os: windows
+  chain: [Foothold, RID Brute, ZIP Crack, Domain Admin]
+
+"/posts/stellarcomms-hs/":
+  difficulty: medium
+  os: windows
+  chain: [Foothold, RID Brute, gMSA, Domain Admin]
+
+"/posts/facts-htb/":
+  difficulty: easy
+  os: linux
+  chain: [Foothold, Root]
+
+"/posts/arasaka-hs/":
+  difficulty: easy
+  os: windows
+  chain: [Foothold, RID Brute, Shadow Creds, Domain Admin]
+
+"/posts/sharethepain-hs/":
+  difficulty: medium
+  os: windows
+  chain: [Foothold, NTLM Theft, ACL Abuse, Domain Admin]
+
+"/posts/buildmagic/":
+  difficulty: easy
+  os: windows
+  chain: [Foothold, NTLM Theft, ForceReset, Domain Admin]
+
+"/posts/sysco-hs/":
+  difficulty: medium
+  os: windows
+  chain: [Foothold, AS-REP Roast, Cisco, Domain Admin]
+
+"/posts/slayer-hs/":
+  difficulty: easy
+  os: windows
+  chain: [Foothold, Service Binary, Share, SYSTEM]
+
+"/posts/anomaly-hs/":
+  difficulty: medium
+  os: [linux, windows]
+  chain: [Foothold, Kerberos Realm, Jenkins, Domain Admin]
+
+"/posts/cityc-hs/":
+  difficulty: medium
+  os: windows
+  chain: [Foothold, Kerberoast, ACL Abuse, Domain Admin]
+
+"/posts/logging-htb/":
+  difficulty: medium
+  os: windows
+
+"/posts/mist-htb/":
+  difficulty: insane
+  os: windows
+  chain: [Foothold, ADCS, Share, Domain Admin]
+
+"/posts/multimaster-htb/":
+  difficulty: insane
+  os: windows
+  chain: [Foothold, SQLi, MSSQL, Domain Admin]
+
+"/posts/rebound-htb/":
+  difficulty: insane
+  os: windows
+  chain: [Foothold, Cross Session Relay, NTLM Relay, Domain Admin]
+
+"/posts/ghost-htb/":
+  difficulty: insane
+  os: windows
+  chain: [Foothold, DNS Poison, Session Hijack, Domain Admin]
+
+"/posts/sizzle-htb/":
+  difficulty: insane
+  os: windows
+  chain: [Foothold, DNS Poison, NTLM Relay, Domain Admin]
+
+"/posts/darkcorp-htb/":
+  difficulty: insane
+  os: windows
+  chain: [Foothold, Keytab, Postgres, Domain Admin]
+
+"/posts/rustykey-htb/":
+  difficulty: hard
+  os: windows
+  chain: [Foothold, Silver Ticket, Timeroasting, Domain Admin]
+
+"/posts/scepter-htb/":
+  difficulty: hard
+  os: windows
+  chain: [Foothold, ESC9, ESC14, Domain Admin]
+
+"/posts/haze-htb/":
+  difficulty: hard
+  os: windows
+  chain: [Foothold, Splunk CVE, splunk.secret, Domain Admin]
+
+"/posts/certificate-htb/":
+  difficulty: hard
+  os: windows
+  chain: [Foothold, Pfx Forge, Golden Pfx, Domain Admin]
+
+"/posts/intelligence-htb/":
+  difficulty: medium
+  os: windows
+  chain: [Foothold, AllowedToDelegate, gMSA, Domain Admin]
+
+"/posts/bedside-htb/":
+  difficulty: medium
+  os: linux
+  chain: [Foothold, Root]
+
+"/posts/trick-htb/":
+  difficulty: easy
+  os: linux
+  chain: [Foothold, SQLi, LFI, Root]
+
+"/posts/fluffy-htb/":
+  difficulty: easy
+  os: windows
+  chain: [Foothold, ESC16, ADCS, Domain Admin]
+
+"/posts/postman-htb/":
+  difficulty: easy
+  os: linux
+  chain: [Foothold, MiniServ, Webmin CVE, Root]
+
+"/posts/media-vl/":
+  difficulty: medium
+  os: windows
+  chain: [Foothold, Apache, SeTcb, SYSTEM]
+
+"/posts/pirate-htb/":
+  difficulty: hard
+  os: windows
+  chain: [Foothold, gMSA, NTLM Relay, RBCD, Domain Admin]
+
+"/posts/reset-vl/":
+  difficulty: easy
+  os: linux
+  chain: [Foothold, Log Poisoning, tmux Hijack, Root]
+
+"/posts/garfield-htb/":
+  difficulty: hard
+  os: windows
+  chain: [Foothold, RODC, Silver Ticket, Domain Admin]
+
+"/posts/vulncicada-vl/":
+  difficulty: medium
+  os: windows
+  chain: [Foothold, Kerberos Relay, NTLM Relay, Domain Admin]
+
+"/posts/malware1/":
+  os: windows
+
+"/posts/administrator-htb/":
+  difficulty: medium
+  os: windows
+  chain: [Foothold, FTP, Kerberoast, Domain Admin]
+
+"/posts/forest-htb/":
+  difficulty: easy
+  os: windows
+  chain: [Foothold, RID Brute, AS-REP Roast, Domain Admin]
+

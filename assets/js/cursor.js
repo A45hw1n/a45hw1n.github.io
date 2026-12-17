@@ -25,6 +25,12 @@
   ring.className = 'cursor-ring';
   ring.setAttribute('aria-hidden', 'true');
 
+  // Soft neon trail that drifts behind the reticle.
+  var glow = document.createElement('div');
+  glow.className = 'cursor-glow';
+  glow.setAttribute('aria-hidden', 'true');
+
+  document.body.appendChild(glow);
   document.body.appendChild(ring);
   document.body.appendChild(dot);
   root.classList.add('has-cursor');
@@ -42,6 +48,8 @@
   var dy = y;
   var rx = x;
   var ry = y;
+  var gx = x;
+  var gy = y;
   var started = false;
   var last = performance.now();
 
@@ -52,8 +60,8 @@
       y = e.clientY;
       if (!started) {
         started = true;
-        dx = rx = x;
-        dy = ry = y;
+        dx = rx = gx = x;
+        dy = ry = gy = y;
         root.classList.add('cursor-on');
       }
     },
@@ -108,19 +116,23 @@
     var dt = Math.min(now - last, 50);
     last = now;
 
-    // frame-rate independent easing: dot is nearly instant, ring trails
+    // frame-rate independent easing: dot is nearly instant, ring trails, glow drifts
     var dotEase = reduceMotion ? 1 : 1 - Math.exp(-dt / 25);
     var ringEase = reduceMotion ? 1 : 1 - Math.exp(-dt / 70);
+    var glowEase = reduceMotion ? 1 : 1 - Math.exp(-dt / 170);
 
     dx += (x - dx) * dotEase;
     dy += (y - dy) * dotEase;
     rx += (x - rx) * ringEase;
     ry += (y - ry) * ringEase;
+    gx += (x - gx) * glowEase;
+    gy += (y - gy) * glowEase;
 
     dot.style.transform =
       'translate3d(' + dx.toFixed(2) + 'px,' + dy.toFixed(2) + 'px,0) translate(-50%,-50%)';
     ring.style.transform =
       'translate3d(' + rx.toFixed(2) + 'px,' + ry.toFixed(2) + 'px,0) translate(-50%,-50%)';
+    glow.style.transform = 'translate3d(' + gx.toFixed(1) + 'px,' + gy.toFixed(1) + 'px,0) translate(-50%,-50%)';
 
     window.requestAnimationFrame(frame);
   }
