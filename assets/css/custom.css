@@ -1454,17 +1454,10 @@ footer a:hover {
     scroll-behavior: auto;
   }
 
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.001ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.001ms !important;
-  }
-
-  #post-list .post-card:hover {
-    transform: none;
-  }
+  /* Decorative crimson-grid motion (particles, glitch, scan sweep, card tilt)
+     is intentionally kept alive; otherwise Windows' "animation effects off"
+     setting froze the whole theme. Content-level motion (typing, counters,
+     scroll reveal) is controlled by RESPECT_REDUCED_MOTION in crimson-fx.js. */
 }
 
 /* --------------------------------------------------------------------------
@@ -1662,6 +1655,18 @@ html.cursor-on .cursor-ring {
 
 .hero-net {
   position: absolute;
+  inset: 0;
+  z-index: -1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* Full-page particle layer: crimson-fx.js moves the hero canvas here (or
+   creates one on pages without it) and keeps it fixed behind the content. */
+.fx-page-net {
+  position: fixed;
   inset: 0;
   z-index: -1;
   display: block;
@@ -2552,25 +2557,9 @@ html.cursor-on .cursor-glow {
   }
 }
 
-/* ---- 14.10 Reduced motion: keep the look, drop the movement -------------- */
+/* ---- 14.10 Motion: decorations keep moving ------------------------------ */
 
-@media (prefers-reduced-motion: reduce) {
-  .hero-scan::after {
-    display: none;
-  }
-
-  .hero h1 .glitch::before,
-  .hero h1 .glitch::after {
-    animation: none;
-    opacity: 0;
-  }
-
-  html.fx-reveal #post-list .post-card[data-reveal] {
-    opacity: 1;
-    transform: none;
-  }
-
-  .ap-node:hover {
-    transform: none;
-  }
-}
+/* The particles, glitch, scan sweep, tilt and cursor trail stay animated even
+   when the OS asks for reduced motion - that flag was freezing the theme.
+   Typing / counters / scroll reveal can still be turned off in crimson-fx.js
+   with RESPECT_REDUCED_MOTION = true. */

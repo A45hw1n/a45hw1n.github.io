@@ -9,7 +9,8 @@
  *   6. post-page badges + attack-path diagram (reads /assets/data/post-meta.json)
  *   7. neon reading-progress bar on post pages
  * Everything degrades gracefully: no JS -> the server-rendered HTML stays as is,
- * prefers-reduced-motion -> no typing, no tilt, no counters, no reveal hiding,
+ * RESPECT_REDUCED_MOTION (top of the script) -> no typing, no tilt, no counters,
+ * no reveal hiding. It is off by default so the decorations always move.
  * touch/coarse pointers -> no tilt.
  */
 (function () {
@@ -18,14 +19,18 @@
   if (window.__crimsonFx) return;
   window.__crimsonFx = true;
 
+  /* The OS "reduce motion" setting used to freeze the particle grid, the
+     glitch headline and the card tilt. Set this to true to honour it again. */
+  var RESPECT_REDUCED_MOTION = false;
+
   var docEl = document.documentElement;
   var mqReduce = window.matchMedia('(prefers-reduced-motion: reduce)');
-  var reduce = mqReduce.matches;
+  var reduce = RESPECT_REDUCED_MOTION && mqReduce.matches;
   var finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
   if (mqReduce.addEventListener) {
     mqReduce.addEventListener('change', function (e) {
-      reduce = e.matches;
+      reduce = RESPECT_REDUCED_MOTION && e.matches;
     });
   }
 
@@ -60,21 +65,27 @@
    * ---------------------------------------------------------------------- */
 
   function initHeroCanvas() {
-    var hero = $('[data-hero]');
-    if (!hero) return;
-    var canvas = $('.hero-net', hero);
-    if (!canvas || !canvas.getContext) return;
+    /* Fixed, viewport-sized particle network behind the whole page. The old
+       in-hero <canvas class="hero-net"> is reused and moved to <body>; pages
+       without one (posts, archives...) get a canvas created here. */
+    var canvas = $('.hero-net') || document.createElement('canvas');
+    if (!canvas.getContext) return;
     var ctx = canvas.getContext('2d');
     if (!ctx) return;
+
+    canvas.classList.add('fx-page-net');
+    canvas.setAttribute('aria-hidden', 'true');
+    if (canvas.parentNode !== document.body) {
+      document.body.insertBefore(canvas, document.body.firstChild);
+    }
 
     var w = 0;
     var h = 0;
     var pts = [];
     var raf = 0;
-    var onScreen = true;
     var pointer = { x: -9999, y: -9999, active: false };
-    var LINK = 118;
-    var LINK_POINTER = 150;
+    var LINK = 128;
+    var LINK_POINTER = 175;
     var mqLight = window.matchMedia('(prefers-color-scheme: light)');
 
     function isLight() {
@@ -85,30 +96,30 @@
     }
 
     function newPoint() {
-      var cyan = Math.random() < 0.24;
+      var cyan = Math.random() < 0.26;
       return {
         x: Math.random() * w,
         y: Math.random() * h,
-        vx: (Math.random() - 0.5) * 0.32,
-        vy: (Math.random() - 0.5) * 0.32,
+        vx: (Math.random() - 0.5) * 0.3,
+        vy: (Math.random() - 0.5) * 0.3,
         r: cyan ? 1.9 : 1.45,
         cyan: cyan
       };
     }
 
     function seed() {
-      var target = Math.min(84, Math.max(20, Math.round((w * h) / 15500)));
-      if (w < 768) target = Math.min(target, 38);
+      var target = Math.round((w * h) / 16000);
+      target = Math.max(26, Math.min(target, 132));
+      if (w < 768) target = Math.min(target, 48);
       while (pts.length > target) pts.pop();
       while (pts.length < target) pts.push(newPoint());
     }
 
     function resize() {
-      var rect = hero.getBoundingClientRect();
-      if (rect.width < 10 || rect.height < 10) return;
       var dpr = Math.min(window.devicePixelRatio || 1, 2);
-      w = rect.width;
-      h = rect.height;
+      w = window.innerWidth;
+      h = window.innerHeight;
+      if (w < 10 || h < 10) return;
       canvas.width = Math.round(w * dpr);
       canvas.height = Math.round(h * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -143,10 +154,10 @@
             dx = p.x - px;
             dy = p.y - py;
             d2 = dx * dx + dy * dy;
-            if (d2 < 16900 && d2 > 0.01) {
+            if (d2 < 22500 && d2 > 0.01) {
               d = Math.sqrt(d2);
-              p.x += (dx / d) * (1 - d / 130) * 0.9;
-              p.y += (dy / d) * (1 - d / 130) * 0.9;
+              p.x += (dx / d) * (1 - d / 150) * 0.85;
+              p.y += (dy / d) * (1 - d / 150) * 0.85;
             }
           }
           if (p.x < -10) p.x = w + 10;
@@ -167,7 +178,7 @@
           if (dx > LINK || dx < -LINK || dy > LINK || dy < -LINK) continue;
           d = Math.sqrt(dx * dx + dy * dy);
           if (d >= LINK) continue;
-          a = (1 - d / LINK) * (light ? 0.2 : 0.3);
+          a = (1 - d / LINK) * (light ? 0.16 : 0.25);
           if (p.cyan || q.cyan) {
             ctx.strokeStyle = 'rgba(0, 240, 255, ' + (a * 1.05).toFixed(3) + ')';
           } else {
@@ -189,7 +200,7 @@
           if (dx > LINK_POINTER || dx < -LINK_POINTER || dy > LINK_POINTER || dy < -LINK_POINTER) continue;
           d = Math.sqrt(dx * dx + dy * dy);
           if (d >= LINK_POINTER) continue;
-          a = (1 - d / LINK_POINTER) * (light ? 0.35 : 0.5);
+          a = (1 - d / LINK_POINTER) * (light ? 0.32 : 0.46);
           ctx.strokeStyle = 'rgba(0, 240, 255, ' + a.toFixed(3) + ')';
           ctx.beginPath();
           ctx.moveTo(p.x, p.y);
@@ -214,17 +225,14 @@
 
     function loop() {
       raf = 0;
-      if (reduce || !onScreen || document.hidden) {
-        draw();
-        return;
-      }
       draw();
+      if (reduce || document.hidden) return;
       raf = window.requestAnimationFrame(loop);
     }
 
     function kick() {
       if (raf) return;
-      if (reduce || !onScreen || document.hidden) {
+      if (reduce || document.hidden) {
         draw();
         return;
       }
@@ -247,31 +255,25 @@
       kick();
     }, { passive: true });
 
-    hero.addEventListener('pointermove', function (e) {
+    window.addEventListener('pointermove', function (e) {
       if (e.pointerType && e.pointerType !== 'mouse') return;
-      var rect = hero.getBoundingClientRect();
-      pointer.x = e.clientX - rect.left;
-      pointer.y = e.clientY - rect.top;
+      pointer.x = e.clientX;
+      pointer.y = e.clientY;
       pointer.active = true;
     }, { passive: true });
-    hero.addEventListener('pointerleave', function () {
+    document.addEventListener('pointerleave', function () {
       pointer.active = false;
-    }, { passive: true });
+    });
+    window.addEventListener('blur', function () {
+      pointer.active = false;
+    });
 
     document.addEventListener('visibilitychange', function () {
       if (document.hidden) stop();
       else kick();
     });
 
-    if ('IntersectionObserver' in window) {
-      new IntersectionObserver(function (entries) {
-        onScreen = entries[0].isIntersecting;
-        if (onScreen) kick();
-        else stop();
-      }, { threshold: 0.02 }).observe(hero);
-    }
-
-    // theme toggles while the animation is paused (reduced motion) still repaint
+    // theme toggles repaint even while the animation is paused
     if (window.MutationObserver) {
       new MutationObserver(function () {
         if (!raf) draw();
@@ -1069,11 +1071,21 @@
 
   /* ---------------------------------------------------------------------- */
 
+  function initSearchHint() {
+    /* The theme renders <input id="search-input" placeholder="Search...">.
+       Surface the Ctrl+K shortcut without touching the theme files. */
+    var input = $('#search-input');
+    if (!input) return;
+    input.setAttribute('placeholder', 'Search Ctrl + K');
+    input.setAttribute('aria-label', 'Search (Ctrl + K)');
+  }
+
   safe(initReveal);
   safe(initTilt);
   safe(initHeroCanvas);
   safe(initTerminal);
   safe(initCounters);
+  safe(initSearchHint);
   safe(initPalette);
   safe(initPostMeta);
   safe(initProgress);
