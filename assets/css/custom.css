@@ -426,19 +426,46 @@ samp {
   text-transform: uppercase;
 }
 
+/* One pill for every theme: the theme's <search> wrapper owns the border,
+   radius and background; the input inside stays flat so there is never a
+   second oval nested inside it. */
 #topbar #search-input {
-  border-radius: var(--radius-btn);
-  border: 1px solid var(--search-border-color);
-  background: rgba(255, 255, 255, 0.03);
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
   font-family: var(--font-mono);
   font-size: 0.78rem;
 }
 
-:root[data-bs-theme='light'] #topbar #search-input {
+#topbar #search-input:focus,
+#topbar #search-input:focus-visible {
+  border: 0;
+  border-radius: 0;
+  outline: none;
+  box-shadow: none;
+}
+
+#topbar search {
+  border: 1px solid var(--search-border-color);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.03);
+  transition:
+    border-color 0.18s ease,
+    box-shadow 0.18s ease;
+}
+
+:root[data-bs-theme='light'] #topbar search {
   background: #fff;
 }
 
-#topbar #search-input:focus {
+@media (prefers-color-scheme: light) {
+  :root:not([data-bs-theme]) #topbar search {
+    background: #fff;
+  }
+}
+
+#topbar search:focus-within {
   border-color: var(--accent-line);
   box-shadow: 0 0 0 3px rgba(245, 40, 63, 0.12);
 }
@@ -1048,7 +1075,9 @@ article .post-meta i {
   margin: 2.5rem 0;
 }
 
-.content :not(pre) > code {
+/* Inline code only: exclude the <code> that wraps a Rouge code block so the
+   inline red border/radius never leaks around the block contents. */
+.content :not(pre):not(.highlight) > code {
   padding: 0.13em 0.4em;
   border: 1px solid rgba(245, 40, 63, 0.22);
   border-radius: 6px;
@@ -1057,8 +1086,14 @@ article .post-meta i {
   font-size: 0.86em;
 }
 
-:root[data-bs-theme='light'] .content :not(pre) > code {
+:root[data-bs-theme='light'] .content :not(pre):not(.highlight) > code {
   color: #a80f26;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-bs-theme]) .content :not(pre):not(.highlight) > code {
+    color: #a80f26;
+  }
 }
 
 /* Code blocks */
@@ -1128,12 +1163,17 @@ article .post-meta i {
 }
 
 /* Kill the inline <code> wrapper: it used to add phantom line boxes
-   (the big gap above the code) and stray red background fragments. */
+   (the big gap above the code), stray red background fragments and an inner
+   crimson outline around the block contents. */
 .content .highlight > code {
   display: block;
   padding: 0;
+  border: 0;
+  border-radius: 0;
   background: none;
+  box-shadow: none;
   color: inherit;
+  font-size: inherit;
   line-height: normal;
 }
 
@@ -1554,9 +1594,8 @@ html.cursor-on .cursor-ring {
    14. Crimson FX
    Hero particle network, glitch headline, typed terminal, scanlines, stat
    counters, post-card badges / glow / 3D tilt / scroll reveal, post-page
-   badges + attack-path diagram, Ctrl+K command palette, reading-progress bar
-   and the cursor's trailing glow. Accent pair: crimson #f5283f (primary) +
-   cyan #00f0ff (signal).
+   badges + attack-path diagram, Ctrl+K command palette and reading-progress
+   bar. Accent pair: crimson #f5283f (primary) + cyan #00f0ff (signal).
    -------------------------------------------------------------------------- */
 
 :root {
@@ -2448,63 +2487,9 @@ html.cmdk-open body {
   will-change: transform;
 }
 
-/* ---- 14.8 Cursor trailing glow ------------------------------------------ */
-
-.cursor-glow {
-  position: fixed;
-  top: 0;
-  left: 0;
-  z-index: 2147483640;
-  width: 300px;
-  height: 300px;
-  border-radius: 50%;
-  pointer-events: none;
-  opacity: 0;
-  /* No mix-blend-mode: "screen" turned this glow into a white haze over the
-     light theme. A plain soft crimson/cyan radial reads as a glow in both. */
-  background: radial-gradient(
-    circle,
-    rgba(245, 40, 63, 0.26) 0%,
-    rgba(245, 40, 63, 0.11) 24%,
-    rgba(0, 240, 255, 0.08) 46%,
-    transparent 68%
-  );
-  transition: opacity 0.3s ease;
-  will-change: transform;
-}
-
-/* light theme: a slightly gentler crimson/teal halo, still never white */
-:root[data-bs-theme='light'] .cursor-glow {
-  background: radial-gradient(
-    circle,
-    rgba(245, 40, 63, 0.16) 0%,
-    rgba(245, 40, 63, 0.07) 24%,
-    rgba(0, 150, 170, 0.07) 46%,
-    transparent 68%
-  );
-}
-
-@media (prefers-color-scheme: light) {
-  :root:not([data-bs-theme]) .cursor-glow {
-    background: radial-gradient(
-      circle,
-      rgba(245, 40, 63, 0.16) 0%,
-      rgba(245, 40, 63, 0.07) 24%,
-      rgba(0, 150, 170, 0.07) 46%,
-      transparent 68%
-    );
-  }
-}
-
-html.cursor-on .cursor-glow {
-  opacity: 1;
-}
-
-@media (hover: none), (pointer: coarse) {
-  .cursor-glow {
-    display: none;
-  }
-}
+/* ---- 14.8 Cursor halo: removed ------------------------------------------ */
+/* The trailing blue/teal aura is gone on purpose; cursor.js now mounts only
+   the crimson dot and reticle ring (section 13). */
 
 /* ---- 14.9 Responsive tweaks for the new pieces -------------------------- */
 
