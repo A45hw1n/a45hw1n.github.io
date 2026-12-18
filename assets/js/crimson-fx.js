@@ -8,6 +8,7 @@
  *   5. Ctrl+K / Cmd+K command palette (reads Chirpy's search.json)
  *   6. post-page badges + attack-path diagram (reads /assets/data/post-meta.json)
  *   7. neon reading-progress bar on post pages
+ *   8. archive page filter console: live search + source/difficulty chips
  * Everything degrades gracefully: no JS -> the server-rendered HTML stays as is,
  * RESPECT_REDUCED_MOTION (top of the script) -> no typing, no tilt, no counters,
  * no reveal hiding. It is off by default so the decorations always move.
@@ -1086,6 +1087,219 @@
 
   /* ---------------------------------------------------------------------- */
 
+  /* ------------------------------------------------------------------------
+   * 8. Archive page: Mission Archive filter console
+   *    The layout renders every year section + card in Liquid, so the page is
+   *    complete without JS. This only un-hides the console and filters the
+   *    already-rendered cards by text (every token must match), source and
+   *    difficulty; empty years collapse and the status line keeps the count.
+   * ---------------------------------------------------------------------- */
+
+  function initArchive() {
+    var shell = $('#archives-shell');
+    if (!shell) return;
+
+    var consoleEl = $('[data-arc-console]', shell);
+    var input = $('[data-arc-search]', shell);
+    if (!input) return;
+
+    var clearBtn = $('[data-arc-clear]', shell);
+    var statusEl = $('[data-arc-status]', shell);
+    var emptyEl = $('[data-arc-empty]', shell);
+    var cards = $$('[data-arc-card]', shell);
+    var years = $$('[data-arc-year]', shell);
+    var chips = $$('[data-arc-filter]', shell);
+    var resets = $$('[data-arc-reset]', shell);
+    var yearLinks = $$('[data-arc-year-link]', shell);
+    var total = cards.length;
+
+    var state = { q: '', platform: 'all', difficulty: 'all' };
+
+    // Pre-build one lowercase haystack per card: visible facts + the Liquid
+    // data-search blob (title, tags, categories, chain, year...).
+    var index = cards.map(function (card) {
+      var text = [
+        card.getAttribute('data-search') || '',
+        card.getAttribute('data-platform') || '',
+        card.getAttribute('data-difficulty') || '',
+        card.getAttribute('data-os') || '',
+        card.getAttribute('data-year') || ''
+      ].join(' ');
+      return { el: card, text: text.toLowerCase() };
+    });
+
+    function tokens() {
+      return state.q.toLowerCase().split(/\s+/).filter(function (t) {
+        return t.length > 0;
+      });
+    }
+
+    function isActive() {
+      return state.q !== '' || state.platform !== 'all' || state.difficulty !== 'all';
+    }
+
+    function syncChips() {
+      chips.forEach(function (chip) {
+        var group = chip.getAttribute('data-arc-filter');
+        var on = state[group] === chip.getAttribute('data-value');
+        chip.classList.toggle('is-active', on);
+        chip.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+    }
+
+    function apply() {
+      var toks = tokens();
+      var shown = 0;
+      var byYear = {};
+
+      index.forEach(function (item) {
+        var el = item.el;
+        var ok = true;
+
+        if (state.platform !== 'all' && el.getAttribute('data-platform') !== state.platform) ok = false;
+        if (ok && state.difficulty !== 'all' && el.getAttribute('data-difficulty') !== state.difficulty) ok = false;
+        if (ok && toks.length) {
+          for (var i = 0; i < toks.length; i++) {
+            if (item.text.indexOf(toks[i]) === -1) {
+              ok = false;
+              break;
+            }
+          }
+        }
+
+        el.classList.toggle('is-hidden', !ok);
+        if (ok) {
+          shown++;
+          var y = el.getAttribute('data-year');
+          byYear[y] = (byYear[y] || 0) + 1;
+        }
+      });
+
+      years.forEach(function (sec) {
+        var y = sec.getAttribute('data-arc-year');
+        var n = byYear[y] || 0;
+        sec.classList.toggle('is-hidden', n === 0);
+        var counter = $('[data-arc-year-count]', sec);
+        if (counter) counter.textContent = String(n);
+      });
+
+      if (emptyEl) emptyEl.hidden = shown !== 0;
+
+      if (statusEl) {
+        statusEl.innerHTML =
+          'Showing <b>' + shown + '</b> of ' + total + ' writeups' +
+          (isActive() ? ' <span class="arc-status-dim">&middot; filtered</span>' : '');
+      }
+
+      if (clearBtn) clearBtn.hidden = state.q === '';
+      resets.forEach(function (btn) {
+        // The console's own Reset button only appears while a filter is on;
+        // the copy inside the empty state is governed by emptyEl.hidden.
+        if (btn.closest && btn.closest('.arc-console-foot')) btn.hidden = !isActive();
+      });
+    }
+
+    function resetAll() {
+      state.q = '';
+      state.platform = 'all';
+      state.difficulty = 'all';
+      input.value = '';
+      syncChips();
+      apply();
+    }
+
+    // Chips: clicking the active chip (other than "all") clears that filter.
+    chips.forEach(function (chip) {
+      chip.addEventListener('click', function () {
+        var group = chip.getAttribute('data-arc-filter');
+        var value = chip.getAttribute('data-value');
+        if (state[group] === value && value !== 'all') value = 'all';
+        state[group] = value;
+        syncChips();
+        apply();
+      });
+    });
+
+    // Live search, lightly debounced so typing stays smooth.
+    var debounceId = 0;
+    input.addEventListener('input', function () {
+      window.clearTimeout(debounceId);
+      debounceId = window.setTimeout(function () {
+        state.q = input.value.trim();
+        apply();
+      }, 70);
+    });
+
+    input.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        if (input.value) {
+          input.value = '';
+          state.q = '';
+          apply();
+        } else {
+          input.blur();
+        }
+        return;
+      }
+      if (e.key === 'Enter') {
+        state.q = input.value.trim();
+        apply();
+        for (var i = 0; i < index.length; i++) {
+          if (!index[i].el.classList.contains('is-hidden')) {
+            e.preventDefault();
+            window.location.href = index[i].el.getAttribute('href');
+            return;
+          }
+        }
+      }
+    });
+
+    if (clearBtn) {
+      clearBtn.addEventListener('click', function () {
+        input.value = '';
+        state.q = '';
+        apply();
+        input.focus();
+      });
+    }
+
+    resets.forEach(function (btn) {
+      btn.addEventListener('click', resetAll);
+    });
+
+    // "/" jumps to the archive search from anywhere on the page.
+    document.addEventListener('keydown', function (e) {
+      if (e.key !== '/' || e.ctrlKey || e.metaKey || e.altKey) return;
+      var t = e.target;
+      var tag = (t && t.tagName ? t.tagName : '').toLowerCase();
+      if (tag === 'input' || tag === 'textarea' || tag === 'select' || (t && t.isContentEditable)) return;
+      e.preventDefault();
+      input.focus();
+      input.select();
+    });
+
+    // Hero year pills: if filters hid that year, clear them before jumping.
+    yearLinks.forEach(function (link) {
+      link.addEventListener('click', function (e) {
+        var y = link.getAttribute('data-arc-year-link');
+        var sec = document.getElementById('arc-year-' + y);
+        if (!sec) return;
+        if (sec.classList.contains('is-hidden')) resetAll();
+        e.preventDefault();
+        if (sec.scrollIntoView) {
+          sec.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+        }
+        if (window.history && window.history.replaceState) {
+          window.history.replaceState(null, '', '#arc-year-' + y);
+        }
+      });
+    });
+
+    if (consoleEl) consoleEl.removeAttribute('hidden');
+    syncChips();
+    apply();
+  }
+
   function initSearchHint() {
     /* The theme renders <input id="search-input" placeholder="Search...">.
        Surface the Ctrl+K shortcut without touching the theme files. */
@@ -1104,4 +1318,5 @@
   safe(initPalette);
   safe(initPostMeta);
   safe(initProgress);
+  safe(initArchive);
 })();

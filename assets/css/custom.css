@@ -3731,3 +3731,1162 @@ html[data-doom].fx-tilt #post-list .post-card:hover {
     display: none !important;
   }
 }
+
+/* --------------------------------------------------------------------------
+   17. Archive page - "Mission Archive" (creative archive layout)
+   Replaces Chirpy's stacked archives list rendered by _layouts/archives.html:
+     - command-deck hero: total writeups, platforms, years, difficulty mix bar
+     - filter console: live text search + platform chips + difficulty chips
+     - year-grouped 2-column mission card grid (server-rendered in Liquid, so
+       the archive is fully readable with JavaScript off; crimson-fx.js only
+       wires up the filter console)
+   Everything is scoped to #archives-shell. Light / Dark / System / Doom follow
+   the active theme tokens automatically.
+   -------------------------------------------------------------------------- */
+
+/* ---- 17.1 Shell + theme tokens ------------------------------------------ */
+
+#archives-shell {
+  --arc-soft: rgba(255, 255, 255, 0.035);
+  --arc-soft-strong: rgba(255, 255, 255, 0.06);
+  --arc-grid-line: rgba(255, 255, 255, 0.05);
+  --arc-input-bg: rgba(255, 255, 255, 0.035);
+  position: relative;
+}
+
+:root[data-bs-theme='light'] #archives-shell {
+  --arc-soft: rgba(12, 17, 28, 0.035);
+  --arc-soft-strong: rgba(12, 17, 28, 0.06);
+  --arc-grid-line: rgba(12, 17, 28, 0.055);
+  --arc-input-bg: rgba(12, 17, 28, 0.03);
+  --easy-fg: #007c8a;
+  --easy-bg: rgba(0, 170, 190, 0.1);
+  --easy-br: rgba(0, 150, 170, 0.45);
+  --medium-fg: #c2162c;
+  --medium-bg: rgba(194, 22, 44, 0.08);
+  --medium-br: rgba(194, 22, 44, 0.4);
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-bs-theme]) #archives-shell {
+    --arc-soft: rgba(12, 17, 28, 0.035);
+    --arc-soft-strong: rgba(12, 17, 28, 0.06);
+    --arc-grid-line: rgba(12, 17, 28, 0.055);
+    --arc-input-bg: rgba(12, 17, 28, 0.03);
+    --easy-fg: #007c8a;
+    --easy-bg: rgba(0, 170, 190, 0.1);
+    --easy-br: rgba(0, 150, 170, 0.45);
+    --medium-fg: #c2162c;
+    --medium-bg: rgba(194, 22, 44, 0.08);
+    --medium-br: rgba(194, 22, 44, 0.4);
+  }
+}
+
+:root[data-doom] #archives-shell {
+  --arc-soft: rgba(45, 255, 133, 0.045);
+  --arc-soft-strong: rgba(45, 255, 133, 0.075);
+  --arc-grid-line: rgba(130, 255, 170, 0.06);
+  --arc-input-bg: rgba(45, 255, 133, 0.04);
+}
+
+/* The page's stock heading is redundant with the archive hero. */
+main:has(#archives-shell) > article > .dynamic-title {
+  display: none !important;
+}
+
+main:has(#archives-shell) > article > .dynamic-title ~ .content {
+  margin-top: 0.25rem;
+}
+
+/* ---- 17.2 Hero command deck --------------------------------------------- */
+
+#archives-shell .arc-hero {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(215px, 0.8fr);
+  gap: 1rem 1.4rem;
+  margin: 0 0 1rem;
+  padding: 1.45rem 1.5rem 1.3rem;
+  border: 1px solid var(--main-border-color);
+  border-radius: var(--radius-panel);
+  background:
+    radial-gradient(115% 130% at 100% 0%, var(--accent-soft), transparent 56%),
+    linear-gradient(155deg, var(--arc-soft), transparent 48%),
+    var(--card-bg);
+  box-shadow: var(--card-shadow);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+#archives-shell .arc-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    linear-gradient(var(--arc-grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--arc-grid-line) 1px, transparent 1px);
+  background-size: 26px 26px;
+  -webkit-mask-image: radial-gradient(120% 120% at 0% 0%, #000 12%, transparent 70%);
+  mask-image: radial-gradient(120% 120% at 0% 0%, #000 12%, transparent 70%);
+  pointer-events: none;
+}
+
+#archives-shell .arc-hero::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent) 0%, var(--signal-ink) 46%, transparent 86%);
+  opacity: 0.9;
+  pointer-events: none;
+}
+
+#archives-shell .arc-hero-copy,
+#archives-shell .arc-hero-stats {
+  position: relative;
+  z-index: 1;
+}
+
+#archives-shell .arc-eyebrow {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0 0 0.55rem;
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent-bright);
+}
+
+#archives-shell .arc-eyebrow-dim {
+  color: var(--text-muted-color);
+  letter-spacing: 0.12em;
+}
+
+#archives-shell .arc-blink {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow:
+    0 0 10px var(--accent),
+    0 0 22px -8px var(--accent);
+  animation: arc-blink 2.4s ease-in-out infinite;
+}
+
+@keyframes arc-blink {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.35;
+    transform: scale(0.8);
+  }
+}
+
+#archives-shell .arc-heading {
+  margin: 0 0 0.5rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 2.9vw, 2.35rem);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1.04;
+  text-transform: uppercase;
+  color: var(--heading-color);
+}
+
+#archives-shell .arc-heading-grad {
+  background: linear-gradient(96deg, var(--accent) 0%, var(--accent-bright) 48%, var(--signal-ink) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+#archives-shell .arc-lead {
+  margin: 0;
+  max-width: 50ch;
+  font-size: 0.86rem;
+  line-height: 1.62;
+  color: var(--text-color);
+}
+
+#archives-shell .arc-lead strong {
+  color: var(--heading-color);
+  font-weight: 600;
+}
+
+#archives-shell .arc-prompt {
+  margin: 0.7rem 0 0;
+  font-family: var(--font-mono);
+  font-size: 0.63rem;
+  letter-spacing: 0.02em;
+  color: var(--text-muted-color);
+}
+
+#archives-shell .arc-prompt b {
+  color: var(--accent-bright);
+  font-weight: 500;
+}
+
+#archives-shell .arc-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.85rem;
+}
+
+#archives-shell a.arc-jump {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.5rem 0.85rem;
+  border: 1px solid var(--accent-line);
+  border-bottom: 0 !important;
+  border-radius: 10px;
+  background: var(--accent-soft);
+  color: var(--heading-color) !important;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none !important;
+  transition:
+    transform 0.2s var(--ease-out),
+    background 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    color 0.2s ease;
+}
+
+#archives-shell a.arc-jump:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent);
+  color: var(--accent-bright) !important;
+  box-shadow: 0 0 26px -12px var(--accent);
+}
+
+#archives-shell .arc-years {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.85rem;
+}
+
+#archives-shell a.arc-year-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  padding: 0.26rem 0.6rem;
+  border: 1px solid var(--main-border-color);
+  border-bottom: 0 !important;
+  border-radius: 99px;
+  background: transparent;
+  color: var(--text-muted-highlight-color) !important;
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  text-decoration: none !important;
+  transition:
+    border-color 0.18s ease,
+    background 0.18s ease,
+    color 0.18s ease;
+}
+
+#archives-shell a.arc-year-link b {
+  color: var(--accent-bright);
+  font-weight: 600;
+}
+
+#archives-shell a.arc-year-link:hover {
+  border-color: var(--accent-line);
+  background: var(--accent-soft);
+  color: var(--heading-color) !important;
+}
+
+/* Hero right: readout panel */
+
+#archives-shell .arc-hero-stats {
+  display: flex;
+  flex-direction: column;
+  gap: 0.62rem;
+  align-self: start;
+  padding: 0.85rem 0.9rem 0.8rem;
+  border: 1px solid var(--main-border-color);
+  border-radius: 16px;
+  background: var(--arc-soft);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+#archives-shell .arc-stat-main {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+#archives-shell .arc-stat-num {
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1;
+  color: var(--heading-color);
+}
+
+#archives-shell .arc-stat-main .arc-stat-num {
+  font-size: 2.6rem;
+  background: linear-gradient(150deg, var(--heading-color) 10%, var(--accent-bright) 70%, var(--signal-ink) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+#archives-shell .arc-stat-lbl {
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  line-height: 1.5;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--text-muted-color);
+}
+
+#archives-shell .arc-stat-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.45rem;
+}
+
+#archives-shell .arc-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  padding: 0.42rem 0.55rem 0.4rem;
+  border: 1px solid var(--main-border-color);
+  border-radius: 10px;
+  background: var(--arc-soft-strong);
+}
+
+#archives-shell .arc-stat .arc-stat-num {
+  font-size: 1.3rem;
+  color: var(--heading-color);
+}
+
+#archives-shell .arc-diffbar {
+  display: flex;
+  gap: 3px;
+  height: 8px;
+  margin-top: 0.15rem;
+  border-radius: 99px;
+  background: var(--main-border-color);
+  overflow: hidden;
+}
+
+#archives-shell .arc-diffbar-seg {
+  display: block;
+  height: 100%;
+  min-width: 5px;
+  border-radius: 99px;
+}
+
+#archives-shell .arc-diffbar-seg.is-easy {
+  background: var(--easy-fg);
+}
+
+#archives-shell .arc-diffbar-seg.is-medium {
+  background: var(--medium-fg);
+}
+
+#archives-shell .arc-diffbar-seg.is-hard {
+  background: linear-gradient(90deg, var(--accent), var(--accent-bright));
+}
+
+#archives-shell .arc-diffbar-seg.is-insane {
+  background: linear-gradient(90deg, var(--accent), var(--signal-ink));
+}
+
+#archives-shell .arc-diffbar-seg.is-unrated {
+  background: var(--text-muted-color);
+}
+
+#archives-shell .arc-difflegend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 0.65rem;
+  font-family: var(--font-mono);
+  font-size: 0.53rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted-color);
+}
+
+#archives-shell .arc-difflegend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  white-space: nowrap;
+}
+
+#archives-shell .arc-difflegend b {
+  color: var(--heading-color);
+  font-weight: 600;
+}
+
+#archives-shell .arc-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+}
+
+#archives-shell .arc-dot.is-easy {
+  background: var(--easy-fg);
+}
+
+#archives-shell .arc-dot.is-medium {
+  background: var(--medium-fg);
+}
+
+#archives-shell .arc-dot.is-hard {
+  background: var(--accent);
+}
+
+#archives-shell .arc-dot.is-insane {
+  background: var(--signal-ink);
+}
+
+#archives-shell .arc-dot.is-unrated {
+  background: var(--text-muted-color);
+}
+
+/* ---- 17.3 Filter console (revealed by crimson-fx.js when JS is on) ------- */
+
+#archives-shell .arc-console {
+  position: static;
+  z-index: 30;
+  margin: 0 0 1.15rem;
+  padding: 0.85rem 0.9rem 0.7rem;
+  border: 1px solid var(--main-border-color);
+  border-radius: 16px;
+  background: var(--card-bg);
+  box-shadow: var(--card-shadow);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  backdrop-filter: blur(14px) saturate(140%);
+}
+
+@media (min-width: 768px) {
+  #archives-shell .arc-console {
+    position: sticky;
+    top: 3.55rem;
+  }
+}
+
+#archives-shell .arc-console[hidden],
+#archives-shell .arc-empty[hidden],
+#archives-shell .arc-search-clear[hidden],
+#archives-shell .arc-reset[hidden] {
+  display: none !important;
+}
+
+#archives-shell .arc-searchbar {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.42rem 0.62rem;
+  border: 1px solid var(--main-border-color);
+  border-radius: 12px;
+  background: var(--arc-input-bg);
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+#archives-shell .arc-searchbar:focus-within {
+  border-color: var(--accent-line);
+  box-shadow:
+    0 0 0 3px var(--accent-soft),
+    0 0 26px -16px var(--accent);
+}
+
+#archives-shell .arc-search-ico {
+  flex: 0 0 auto;
+  color: var(--accent);
+  font-size: 0.8rem;
+}
+
+#archives-shell .arc-search-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  width: 100%;
+  margin: 0;
+  padding: 0.25rem 0;
+  border: 0;
+  border-radius: 0;
+  outline: 0;
+  background: transparent;
+  box-shadow: none;
+  color: var(--heading-color);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.01em;
+}
+
+#archives-shell .arc-search-input::placeholder {
+  color: var(--text-muted-color);
+  opacity: 0.85;
+}
+
+#archives-shell .arc-search-input::-webkit-search-cancel-button,
+#archives-shell .arc-search-input::-webkit-search-decoration {
+  -webkit-appearance: none;
+  appearance: none;
+  display: none;
+}
+
+#archives-shell .arc-search-input:focus,
+#archives-shell .arc-search-input:focus-visible {
+  border: 0;
+  outline: none;
+  box-shadow: none;
+}
+
+#archives-shell .arc-kbd {
+  flex: 0 0 auto;
+  display: inline-grid;
+  place-items: center;
+  width: 1.35rem;
+  height: 1.35rem;
+  border: 1px solid var(--main-border-color);
+  border-radius: 6px;
+  background: var(--arc-soft-strong);
+  color: var(--text-muted-color);
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  line-height: 1;
+}
+
+#archives-shell .arc-search-clear {
+  flex: 0 0 auto;
+  display: inline-grid;
+  place-items: center;
+  width: 1.55rem;
+  height: 1.55rem;
+  padding: 0;
+  border: 1px solid var(--main-border-color);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text-muted-color);
+  font-size: 0.65rem;
+  cursor: pointer;
+  transition:
+    color 0.18s ease,
+    border-color 0.18s ease,
+    background 0.18s ease;
+}
+
+#archives-shell .arc-search-clear:hover {
+  color: var(--accent-bright);
+  border-color: var(--accent-line);
+  background: var(--accent-soft);
+}
+
+#archives-shell .arc-chips {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.36rem;
+  margin-top: 0.55rem;
+}
+
+#archives-shell .arc-chips-label {
+  flex: 0 0 auto;
+  width: 4.4rem;
+  font-family: var(--font-mono);
+  font-size: 0.54rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text-muted-color);
+}
+
+#archives-shell .arc-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.36rem;
+  margin: 0;
+  padding: 0.28rem 0.62rem;
+  border: 1px solid var(--main-border-color);
+  border-radius: 99px;
+  background: transparent;
+  color: var(--text-muted-highlight-color);
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  line-height: 1.45;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background 0.18s ease,
+    border-color 0.18s ease,
+    color 0.18s ease,
+    box-shadow 0.18s ease,
+    transform 0.18s var(--ease-out);
+}
+
+#archives-shell .arc-chip b {
+  font-weight: 600;
+  font-size: 0.56rem;
+  color: var(--text-muted-color);
+  transition: color 0.18s ease;
+}
+
+#archives-shell .arc-chip:hover {
+  border-color: var(--accent-line);
+  background: var(--accent-soft);
+  color: var(--heading-color);
+  transform: translateY(-1px);
+}
+
+#archives-shell .arc-chip.is-active {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--heading-color);
+  box-shadow:
+    0 0 0 1px var(--accent-line),
+    0 0 20px -12px var(--accent);
+}
+
+#archives-shell .arc-chip.is-active b {
+  color: var(--accent-bright);
+}
+
+#archives-shell .arc-chip:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+#archives-shell .arc-console-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.45rem 0.75rem;
+  margin-top: 0.55rem;
+  padding-top: 0.5rem;
+  border-top: 1px dashed var(--main-border-color);
+}
+
+#archives-shell .arc-status {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted-color);
+}
+
+#archives-shell .arc-status b {
+  color: var(--accent-bright);
+  font-weight: 600;
+}
+
+#archives-shell .arc-status-dim {
+  opacity: 0.85;
+}
+
+#archives-shell .arc-reset {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.22rem 0.55rem;
+  border: 1px solid var(--main-border-color);
+  border-radius: 99px;
+  background: transparent;
+  color: var(--text-muted-color);
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    color 0.18s ease,
+    border-color 0.18s ease,
+    background 0.18s ease;
+}
+
+#archives-shell .arc-reset:hover {
+  color: var(--accent-bright);
+  border-color: var(--accent-line);
+  background: var(--accent-soft);
+}
+
+/* ---- 17.4 Year sections + mission cards --------------------------------- */
+
+#archives-shell .arc-results {
+  position: relative;
+}
+
+#archives-shell .arc-year {
+  margin: 0 0 1.35rem;
+  scroll-margin-top: 8.75rem;
+}
+
+#archives-shell .arc-year:last-of-type {
+  margin-bottom: 0.35rem;
+}
+
+#archives-shell .arc-year.is-hidden {
+  display: none !important;
+}
+
+#archives-shell .arc-year-head {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin: 0.35rem 0 0.7rem;
+}
+
+#archives-shell .arc-year-num {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 2.4vw, 1.9rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.05em;
+  color: var(--heading-color);
+  background: linear-gradient(96deg, var(--heading-color) 10%, var(--accent-bright) 68%, var(--signal-ink) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+#archives-shell .arc-year-line {
+  position: relative;
+  flex: 1 1 auto;
+  height: 1px;
+  background: linear-gradient(90deg, var(--accent-line), var(--main-border-color) 32%, transparent);
+}
+
+#archives-shell .arc-year-line::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 5px;
+  height: 5px;
+  margin-top: -2.5px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 8px var(--accent);
+}
+
+#archives-shell .arc-year-count {
+  flex: 0 0 auto;
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted-color);
+  white-space: nowrap;
+}
+
+#archives-shell .arc-year-count b {
+  color: var(--heading-color);
+  font-weight: 600;
+}
+
+#archives-shell .arc-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.8rem;
+}
+
+#archives-shell a.arc-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  min-height: 8.2rem;
+  padding: 0.82rem 0.95rem 0.85rem;
+  border: 1px solid var(--main-border-color);
+  border-bottom: 0 !important;
+  border-radius: 14px;
+  background: var(--card-bg);
+  color: var(--text-color) !important;
+  text-decoration: none !important;
+  box-shadow: var(--card-shadow);
+  overflow: hidden;
+  isolation: isolate;
+  transition:
+    transform 0.24s var(--ease-out),
+    border-color 0.22s ease,
+    box-shadow 0.24s ease,
+    background-color 0.22s ease;
+}
+
+#archives-shell a.arc-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--accent-line);
+  color: var(--text-color) !important;
+  box-shadow:
+    0 22px 44px -30px rgba(0, 0, 0, 0.6),
+    0 0 0 1px var(--accent-line),
+    0 0 34px -18px var(--accent);
+}
+
+#archives-shell a.arc-card.is-hidden {
+  display: none !important;
+}
+
+#archives-shell a.arc-card::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  z-index: 2;
+  background: linear-gradient(180deg, var(--accent), var(--signal-ink));
+  opacity: 0.35;
+  transform: scaleY(0.35);
+  transform-origin: top;
+  transition:
+    transform 0.26s var(--ease-out),
+    opacity 0.22s ease;
+  pointer-events: none;
+}
+
+#archives-shell a.arc-card::after {
+  content: '';
+  position: absolute;
+  right: -54px;
+  top: -62px;
+  width: 170px;
+  height: 170px;
+  z-index: -1;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--accent-soft) 0%, transparent 68%);
+  opacity: 0.65;
+  transition:
+    opacity 0.24s ease,
+    transform 0.3s var(--ease-out);
+  pointer-events: none;
+}
+
+#archives-shell a.arc-card:hover::before {
+  opacity: 1;
+  transform: scaleY(1);
+}
+
+#archives-shell a.arc-card:hover::after {
+  opacity: 1;
+  transform: scale(1.12);
+}
+
+#archives-shell .arc-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+#archives-shell .arc-date {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.36rem;
+  padding: 0.18rem 0.5rem;
+  border: 1px solid var(--main-border-color);
+  border-radius: 8px;
+  background: var(--arc-soft);
+  font-family: var(--font-mono);
+  line-height: 1;
+  white-space: nowrap;
+}
+
+#archives-shell .arc-date-day {
+  font-size: 0.84rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--heading-color);
+}
+
+#archives-shell .arc-date-mon {
+  font-size: 0.55rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-muted-color);
+}
+
+#archives-shell .arc-card-flags {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+}
+
+#archives-shell .arc-latest {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.26rem;
+  padding: 0.2rem 0.48rem;
+  border: 1px solid var(--signal-line);
+  border-radius: 99px;
+  background: var(--signal-soft);
+  color: var(--signal-ink);
+  font-family: var(--font-mono);
+  font-size: 0.5rem;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+#archives-shell .arc-card-flags .meta-pill {
+  padding: 0.2rem 0.5rem;
+  font-size: 0.52rem;
+}
+
+#archives-shell .arc-title {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: 0.01em;
+  color: var(--heading-color);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  transition: color 0.2s ease;
+}
+
+#archives-shell a.arc-card:hover .arc-title {
+  color: var(--accent-bright);
+}
+
+#archives-shell .arc-card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.32rem;
+  margin-top: auto;
+  padding-right: 2.1rem;
+}
+
+#archives-shell .arc-plat {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.34rem;
+  padding: 0.2rem 0.54rem;
+  border: 1px solid var(--main-border-color);
+  border-radius: 99px;
+  background: var(--arc-soft);
+  color: var(--text-muted-highlight-color);
+  font-family: var(--font-mono);
+  font-size: 0.54rem;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+#archives-shell .arc-plat i {
+  font-size: 0.6rem;
+  line-height: 1;
+}
+
+#archives-shell .arc-plat-hackthebox i {
+  color: var(--accent);
+}
+
+#archives-shell .arc-plat-tryhackme i,
+#archives-shell .arc-plat-hacksmarter i {
+  color: var(--signal-ink);
+}
+
+#archives-shell .arc-plat-vulnlab i {
+  color: var(--accent-bright);
+}
+
+#archives-shell .arc-plat-notes i {
+  color: var(--text-muted-color);
+}
+
+#archives-shell .arc-card-meta .meta-pill {
+  padding: 0.2rem 0.5rem;
+  border-color: var(--main-border-color);
+  background: var(--arc-soft);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  color: var(--text-muted-highlight-color);
+  font-size: 0.52rem;
+}
+
+#archives-shell .arc-card-meta .meta-pill.os i {
+  color: var(--accent);
+}
+
+#archives-shell .arc-card-go {
+  position: absolute;
+  right: 0.8rem;
+  bottom: 0.8rem;
+  display: inline-grid;
+  place-items: center;
+  width: 1.6rem;
+  height: 1.6rem;
+  border: 1px solid var(--main-border-color);
+  border-radius: 50%;
+  background: var(--arc-soft);
+  color: var(--text-muted-color);
+  font-size: 0.58rem;
+  transition:
+    transform 0.24s var(--ease-out),
+    background 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+#archives-shell a.arc-card:hover .arc-card-go {
+  transform: translateX(3px);
+  border-color: var(--accent-line);
+  background: var(--accent-soft);
+  color: var(--accent-bright);
+  box-shadow: 0 0 16px -7px var(--accent);
+}
+
+/* ---- 17.5 Empty state ---------------------------------------------------- */
+
+#archives-shell .arc-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0.25rem 0 0.4rem;
+  padding: 2rem 1rem 1.9rem;
+  border: 1px dashed var(--main-border-color);
+  border-radius: var(--radius-card);
+  background: var(--arc-soft);
+  text-align: center;
+}
+
+#archives-shell .arc-empty > i {
+  font-size: 1.45rem;
+  margin-bottom: 0.15rem;
+  color: var(--accent);
+}
+
+#archives-shell .arc-empty-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--heading-color);
+}
+
+#archives-shell .arc-empty-text {
+  margin: 0 0 0.35rem;
+  max-width: 38ch;
+  font-size: 0.8rem;
+  line-height: 1.55;
+  color: var(--text-muted-color);
+}
+
+/* ---- 17.6 Responsive + print -------------------------------------------- */
+
+@media (max-width: 991.98px) {
+  #archives-shell .arc-hero {
+    grid-template-columns: 1fr;
+  }
+
+  #archives-shell .arc-hero-stats {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 0.6rem 0.9rem;
+  }
+
+  #archives-shell .arc-diffbar,
+  #archives-shell .arc-difflegend {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 767.98px) {
+  #archives-shell .arc-grid {
+    grid-template-columns: 1fr;
+    gap: 0.65rem;
+  }
+
+  #archives-shell .arc-console {
+    position: static;
+  }
+}
+
+@media (max-width: 575.98px) {
+  #archives-shell .arc-hero {
+    padding: 1.1rem 1rem 1rem;
+    border-radius: 16px;
+  }
+
+  #archives-shell .arc-heading {
+    font-size: 1.65rem;
+  }
+
+  #archives-shell .arc-hero-stats {
+    grid-template-columns: 1fr;
+  }
+
+  #archives-shell .arc-console {
+    padding: 0.65rem 0.65rem 0.55rem;
+    border-radius: 14px;
+  }
+
+  #archives-shell .arc-chips-label {
+    width: 100%;
+    margin-top: 0.1rem;
+  }
+
+  #archives-shell .arc-kbd {
+    display: none;
+  }
+
+  #archives-shell a.arc-card {
+    min-height: 0;
+    padding: 0.75rem 0.8rem 0.8rem 0.85rem;
+  }
+
+  #archives-shell .arc-title {
+    font-size: 0.95rem;
+  }
+
+  #archives-shell .arc-year {
+    scroll-margin-top: 4rem;
+  }
+}
+
+@media print {
+  #archives-shell .arc-console {
+    display: none !important;
+  }
+
+  #archives-shell a.arc-card {
+    break-inside: avoid;
+    box-shadow: none;
+  }
+}

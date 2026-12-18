@@ -1,0 +1,299 @@
+---
+layout: page
+---
+
+{%- comment -%}
+  A45hw1n - "Mission Archive" (override of the Chirpy archives layout)
+
+  The whole archive is rendered here by Liquid - grouped by year into mission
+  cards - so it is complete with JavaScript disabled. crimson-fx.js only adds
+  the optional filter console (search + source/difficulty chips).
+
+  Read any post's extra facts from _data/post_meta.yml (difficulty, os, chain);
+  the "source" is taken from the post's second category
+  (HackTheBox / TryHackMe / VulnLab / HackSmarter), anything else is a lab note.
+  Styling lives in section 17 of assets/css/custom.css, scoped to #archives-shell.
+{%- endcomment -%}
+
+{%- assign arc_posts = site.posts -%}
+{%- assign arc_total = arc_posts | size -%}
+{%- assign arc_den = arc_total | at_least: 1 -%}
+{%- assign arc_years = arc_posts | group_by_exp: "post", "post.date | date: '%Y'" -%}
+{%- assign arc_meta = site.data.post_meta -%}
+
+{%- assign n_htb = 0 -%}
+{%- assign n_thm = 0 -%}
+{%- assign n_vl = 0 -%}
+{%- assign n_hs = 0 -%}
+{%- assign n_notes = 0 -%}
+{%- assign n_easy = 0 -%}
+{%- assign n_medium = 0 -%}
+{%- assign n_hard = 0 -%}
+{%- assign n_insane = 0 -%}
+{%- assign n_unrated = 0 -%}
+{%- assign n_win = 0 -%}
+{%- assign n_lin = 0 -%}
+
+{%- comment -%}
+  Build the year sections + cards first and count everything on the way, so
+  the hero readout and the filter chips below can use the same numbers
+  without repeating the classification logic twice.
+{%- endcomment -%}
+{%- capture arc_results -%}
+  {%- for grp in arc_years -%}
+    {%- assign arc_year = grp.name -%}
+    {%- assign first_year = false -%}
+    {%- if forloop.first -%}{%- assign first_year = true -%}{%- endif -%}
+    <section class="arc-year" id="arc-year-{{ arc_year }}" data-arc-year="{{ arc_year }}" aria-labelledby="arc-year-h-{{ arc_year }}">
+      <div class="arc-year-head">
+        <h2 class="arc-year-num" id="arc-year-h-{{ arc_year }}">{{ arc_year }}</h2>
+        <span class="arc-year-line" aria-hidden="true"></span>
+        <span class="arc-year-count"><b data-arc-year-count>{{ grp.size }}</b> {% if grp.size == 1 %}writeup{% else %}writeups{% endif %}</span>
+      </div>
+      <div class="arc-grid">
+        {%- for post in grp.items -%}
+          {%- assign m = arc_meta[post.url] -%}
+          {%- assign c = post.categories[1] | default: post.categories[0] | downcase -%}
+          {%- if c == 'hackthebox' or c == 'htb' -%}
+            {%- assign plat_key = 'hackthebox' -%}
+            {%- assign plat_label = 'HackTheBox' -%}
+            {%- assign plat_icon = 'fa-solid fa-cube' -%}
+            {%- assign n_htb = n_htb | plus: 1 -%}
+          {%- elsif c == 'tryhackme' or c == 'thm' -%}
+            {%- assign plat_key = 'tryhackme' -%}
+            {%- assign plat_label = 'TryHackMe' -%}
+            {%- assign plat_icon = 'fa-solid fa-flask' -%}
+            {%- assign n_thm = n_thm | plus: 1 -%}
+          {%- elsif c == 'vulnlab' or c == 'vl' -%}
+            {%- assign plat_key = 'vulnlab' -%}
+            {%- assign plat_label = 'VulnLab' -%}
+            {%- assign plat_icon = 'fa-solid fa-bug' -%}
+            {%- assign n_vl = n_vl | plus: 1 -%}
+          {%- elsif c == 'hacksmarter' or c == 'hs' -%}
+            {%- assign plat_key = 'hacksmarter' -%}
+            {%- assign plat_label = 'HackSmarter' -%}
+            {%- assign plat_icon = 'fa-solid fa-bolt' -%}
+            {%- assign n_hs = n_hs | plus: 1 -%}
+          {%- else -%}
+            {%- assign plat_key = 'notes' -%}
+            {%- assign plat_label = 'Lab Notes' -%}
+            {%- assign plat_icon = 'fa-solid fa-terminal' -%}
+            {%- assign n_notes = n_notes | plus: 1 -%}
+          {%- endif -%}
+
+          {%- assign d = m.difficulty | default: '' | downcase -%}
+          {%- assign diff = 'unrated' -%}
+          {%- if d == 'easy' or d == 'medium' or d == 'hard' or d == 'insane' -%}
+            {%- assign diff = d -%}
+          {%- endif -%}
+          {%- case diff -%}
+            {%- when 'easy' -%}{%- assign n_easy = n_easy | plus: 1 -%}
+            {%- when 'medium' -%}{%- assign n_medium = n_medium | plus: 1 -%}
+            {%- when 'hard' -%}{%- assign n_hard = n_hard | plus: 1 -%}
+            {%- when 'insane' -%}{%- assign n_insane = n_insane | plus: 1 -%}
+            {%- else -%}{%- assign n_unrated = n_unrated | plus: 1 -%}
+          {%- endcase -%}
+
+          {%- assign os_key = 'none' -%}
+          {%- if m.os -%}
+            {%- assign os_test = m.os | join: '-' | downcase -%}
+            {%- if os_test contains 'windows' and os_test contains 'linux' -%}
+              {%- assign os_key = 'multi' -%}
+            {%- elsif os_test contains 'windows' -%}
+              {%- assign os_key = 'windows' -%}
+            {%- elsif os_test contains 'linux' -%}
+              {%- assign os_key = 'linux' -%}
+            {%- else -%}
+              {%- assign os_key = 'other' -%}
+            {%- endif -%}
+          {%- endif -%}
+          {%- if os_key == 'multi' or os_key == 'windows' -%}{%- assign n_win = n_win | plus: 1 -%}{%- endif -%}
+          {%- if os_key == 'multi' or os_key == 'linux' -%}{%- assign n_lin = n_lin | plus: 1 -%}{%- endif -%}
+
+          {%- capture blob -%}
+            {{ post.title }} {{ plat_key }} {{ plat_label }} {{ diff }}
+            {%- if os_key == 'multi' %} linux windows{% elsif os_key != 'none' %} {{ os_key }}{% endif %}
+            {{ post.categories | join: ' ' }} {{ post.tags | join: ' ' }} {{ m.chain | join: ' ' }} {{ arc_year }}
+          {%- endcapture -%}
+          {%- assign blob_attr = blob | strip_html | normalize_whitespace | downcase | escape -%}
+
+          <a class="arc-card" href="{{ post.url | relative_url }}" data-arc-card data-platform="{{ plat_key }}" data-difficulty="{{ diff }}" data-os="{{ os_key }}" data-year="{{ arc_year }}" data-search="{{ blob_attr }}">
+            <span class="arc-card-top">
+              <span class="arc-date">
+                <span class="arc-date-day">{{ post.date | date: '%d' }}</span>
+                <span class="arc-date-mon">{{ post.date | date: '%b' }}</span>
+              </span>
+              <span class="arc-card-flags">
+                {%- if first_year and forloop.first -%}
+                  <span class="arc-latest"><i class="fa-solid fa-bolt" aria-hidden="true"></i>Latest</span>
+                {%- endif -%}
+                {%- if diff != 'unrated' -%}
+                  <span class="meta-pill diff diff-{{ diff }}">{{ diff }}</span>
+                {%- endif -%}
+              </span>
+            </span>
+            <h3 class="arc-title">{{ post.title | escape }}</h3>
+            <span class="arc-card-meta">
+              <span class="arc-plat arc-plat-{{ plat_key }}"><i class="{{ plat_icon }}" aria-hidden="true"></i>{{ plat_label }}</span>
+              {%- if os_key == 'windows' -%}
+                <span class="meta-pill os os-windows"><i class="fab fa-windows" aria-hidden="true"></i>Windows</span>
+              {%- elsif os_key == 'linux' -%}
+                <span class="meta-pill os os-linux"><i class="fab fa-linux" aria-hidden="true"></i>Linux</span>
+              {%- elsif os_key == 'multi' -%}
+                <span class="meta-pill os os-multi"><i class="fab fa-linux" aria-hidden="true"></i><i class="fab fa-windows" aria-hidden="true"></i>Linux + Windows</span>
+              {%- elsif os_key == 'other' -%}
+                <span class="meta-pill os"><i class="fa-solid fa-server" aria-hidden="true"></i>{{ m.os | join: ' + ' | capitalize }}</span>
+              {%- endif -%}
+            </span>
+            <span class="arc-card-go" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></span>
+          </a>
+        {%- endfor -%}
+      </div>
+    </section>
+  {%- endfor -%}
+{%- endcapture -%}
+
+{%- assign n_sources = 0 -%}
+{%- if n_htb > 0 -%}{%- assign n_sources = n_sources | plus: 1 -%}{%- endif -%}
+{%- if n_thm > 0 -%}{%- assign n_sources = n_sources | plus: 1 -%}{%- endif -%}
+{%- if n_vl > 0 -%}{%- assign n_sources = n_sources | plus: 1 -%}{%- endif -%}
+{%- if n_hs > 0 -%}{%- assign n_sources = n_sources | plus: 1 -%}{%- endif -%}
+{%- if n_notes > 0 -%}{%- assign n_sources = n_sources | plus: 1 -%}{%- endif -%}
+
+{%- assign w_easy = n_easy | times: 100.0 | divided_by: arc_den | round: 2 -%}
+{%- assign w_medium = n_medium | times: 100.0 | divided_by: arc_den | round: 2 -%}
+{%- assign w_hard = n_hard | times: 100.0 | divided_by: arc_den | round: 2 -%}
+{%- assign w_insane = n_insane | times: 100.0 | divided_by: arc_den | round: 2 -%}
+{%- assign w_unrated = n_unrated | times: 100.0 | divided_by: arc_den | round: 2 -%}
+
+<div id="archives-shell">
+  <section class="arc-hero" aria-labelledby="arc-heading">
+    <div class="arc-hero-copy">
+      <p class="arc-eyebrow">
+        <span class="arc-blink" aria-hidden="true"></span>
+        <span>// mission log</span>
+        <span class="arc-eyebrow-dim">&middot; a45hw1n archive</span>
+      </p>
+      <h1 class="arc-heading" id="arc-heading">Mission <span class="arc-heading-grad">Archive</span></h1>
+      <p class="arc-lead">
+        <strong>{{ arc_total }} writeups</strong> and lab notes, sorted newest first.
+      </p>
+      <p class="arc-prompt"><b>a45hw1n@root</b>:~$ find ./archive -type f | sort -r</p>
+      <div class="arc-hero-actions">
+        <a class="arc-jump" href="#arc-browse"><i class="fa-solid fa-layer-group" aria-hidden="true"></i>Browse writeups</a>
+        <a class="arc-jump" href="{{ '/tags/' | relative_url }}"><i class="fa-solid fa-hashtag" aria-hidden="true"></i>Browse by tag</a>
+      </div>
+      <nav class="arc-years" aria-label="Jump to a year">
+        {%- for grp in arc_years -%}
+          <a class="arc-year-link" href="#arc-year-{{ grp.name }}" data-arc-year-link="{{ grp.name }}"><span>{{ grp.name }}</span> <b>{{ grp.size }}</b></a>
+        {%- endfor -%}
+      </nav>
+    </div>
+
+    <div class="arc-hero-stats" aria-label="Archive breakdown">
+      <div class="arc-stat-main">
+        <span class="arc-stat-num">{{ arc_total }}</span>
+        <span class="arc-stat-lbl">Writeups<br>indexed</span>
+      </div>
+      <div class="arc-stat-row">
+        <div class="arc-stat">
+          <span class="arc-stat-num">{{ arc_years | size }}</span>
+          <span class="arc-stat-lbl">Years</span>
+        </div>
+        <div class="arc-stat">
+          <span class="arc-stat-num">{{ n_sources }}</span>
+          <span class="arc-stat-lbl">Sources</span>
+        </div>
+        <div class="arc-stat">
+          <span class="arc-stat-num">{{ n_win }}</span>
+          <span class="arc-stat-lbl">Windows</span>
+        </div>
+        <div class="arc-stat">
+          <span class="arc-stat-num">{{ n_lin }}</span>
+          <span class="arc-stat-lbl">Linux</span>
+        </div>
+      </div>
+      <div class="arc-diffbar" aria-hidden="true">
+        {%- if n_easy > 0 -%}<span class="arc-diffbar-seg is-easy" style="width: {{ w_easy }}%"></span>{%- endif -%}
+        {%- if n_medium > 0 -%}<span class="arc-diffbar-seg is-medium" style="width: {{ w_medium }}%"></span>{%- endif -%}
+        {%- if n_hard > 0 -%}<span class="arc-diffbar-seg is-hard" style="width: {{ w_hard }}%"></span>{%- endif -%}
+        {%- if n_insane > 0 -%}<span class="arc-diffbar-seg is-insane" style="width: {{ w_insane }}%"></span>{%- endif -%}
+        {%- if n_unrated > 0 -%}<span class="arc-diffbar-seg is-unrated" style="width: {{ w_unrated }}%"></span>{%- endif -%}
+      </div>
+      <div class="arc-difflegend">
+        <span><i class="arc-dot is-easy" aria-hidden="true"></i>Easy <b>{{ n_easy }}</b></span>
+        <span><i class="arc-dot is-medium" aria-hidden="true"></i>Medium <b>{{ n_medium }}</b></span>
+        <span><i class="arc-dot is-hard" aria-hidden="true"></i>Hard <b>{{ n_hard }}</b></span>
+        <span><i class="arc-dot is-insane" aria-hidden="true"></i>Insane <b>{{ n_insane }}</b></span>
+        {%- if n_unrated > 0 -%}
+          <span><i class="arc-dot is-unrated" aria-hidden="true"></i>Unrated <b>{{ n_unrated }}</b></span>
+        {%- endif -%}
+      </div>
+    </div>
+  </section>
+
+  {%- comment -%} Filter console - hidden until crimson-fx.js wires it up. {%- endcomment -%}
+  <div class="arc-console" data-arc-console hidden>
+    <div class="arc-searchbar">
+      <i class="fa-solid fa-magnifying-glass arc-search-ico" aria-hidden="true"></i>
+      <input id="arc-search" class="arc-search-input" type="search" name="arc-search" placeholder="Search {{ arc_total }} writeups by title, source, OS or technique" autocomplete="off" spellcheck="false" enterkeyhint="go" aria-label="Search the archive" data-arc-search>
+      <kbd class="arc-kbd" aria-hidden="true">/</kbd>
+      <button type="button" class="arc-search-clear" data-arc-clear aria-label="Clear search" hidden><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+    </div>
+
+    <div class="arc-chips" role="group" aria-label="Filter by source">
+      <span class="arc-chips-label">Source</span>
+      <button type="button" class="arc-chip is-active" data-arc-filter="platform" data-value="all" aria-pressed="true">All <b>{{ arc_total }}</b></button>
+      {%- if n_htb > 0 -%}
+        <button type="button" class="arc-chip" data-arc-filter="platform" data-value="hackthebox" aria-pressed="false">HackTheBox <b>{{ n_htb }}</b></button>
+      {%- endif -%}
+      {%- if n_thm > 0 -%}
+        <button type="button" class="arc-chip" data-arc-filter="platform" data-value="tryhackme" aria-pressed="false">TryHackMe <b>{{ n_thm }}</b></button>
+      {%- endif -%}
+      {%- if n_vl > 0 -%}
+        <button type="button" class="arc-chip" data-arc-filter="platform" data-value="vulnlab" aria-pressed="false">VulnLab <b>{{ n_vl }}</b></button>
+      {%- endif -%}
+      {%- if n_hs > 0 -%}
+        <button type="button" class="arc-chip" data-arc-filter="platform" data-value="hacksmarter" aria-pressed="false">HackSmarter <b>{{ n_hs }}</b></button>
+      {%- endif -%}
+      {%- if n_notes > 0 -%}
+        <button type="button" class="arc-chip" data-arc-filter="platform" data-value="notes" aria-pressed="false">Lab Notes <b>{{ n_notes }}</b></button>
+      {%- endif -%}
+    </div>
+
+    <div class="arc-chips" role="group" aria-label="Filter by difficulty">
+      <span class="arc-chips-label">Difficulty</span>
+      <button type="button" class="arc-chip is-active" data-arc-filter="difficulty" data-value="all" aria-pressed="true">All <b>{{ arc_total }}</b></button>
+      {%- if n_easy > 0 -%}
+        <button type="button" class="arc-chip" data-arc-filter="difficulty" data-value="easy" aria-pressed="false">Easy <b>{{ n_easy }}</b></button>
+      {%- endif -%}
+      {%- if n_medium > 0 -%}
+        <button type="button" class="arc-chip" data-arc-filter="difficulty" data-value="medium" aria-pressed="false">Medium <b>{{ n_medium }}</b></button>
+      {%- endif -%}
+      {%- if n_hard > 0 -%}
+        <button type="button" class="arc-chip" data-arc-filter="difficulty" data-value="hard" aria-pressed="false">Hard <b>{{ n_hard }}</b></button>
+      {%- endif -%}
+      {%- if n_insane > 0 -%}
+        <button type="button" class="arc-chip" data-arc-filter="difficulty" data-value="insane" aria-pressed="false">Insane <b>{{ n_insane }}</b></button>
+      {%- endif -%}
+      {%- if n_unrated > 0 -%}
+        <button type="button" class="arc-chip" data-arc-filter="difficulty" data-value="unrated" aria-pressed="false">Unrated <b>{{ n_unrated }}</b></button>
+      {%- endif -%}
+    </div>
+
+    <div class="arc-console-foot">
+      <p class="arc-status" data-arc-status role="status" aria-live="polite">Showing <b>{{ arc_total }}</b> of {{ arc_total }} writeups</p>
+      <button type="button" class="arc-reset" data-arc-reset hidden><i class="fa-solid fa-rotate-left" aria-hidden="true"></i>Reset filters</button>
+    </div>
+  </div>
+
+  <div class="arc-results" id="arc-browse">
+    {{ arc_results }}
+    <div class="arc-empty" data-arc-empty hidden>
+      <i class="fa-solid fa-satellite-dish" aria-hidden="true"></i>
+      <p class="arc-empty-title">No signals on this frequency</p>
+      <p class="arc-empty-text">No writeups match the current search and filters. Try a different keyword or clear the filters.</p>
+      <button type="button" class="arc-reset" data-arc-reset><i class="fa-solid fa-rotate-left" aria-hidden="true"></i>Reset filters</button>
+    </div>
+  </div>
+</div>
