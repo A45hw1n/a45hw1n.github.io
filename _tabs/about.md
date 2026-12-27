@@ -508,6 +508,154 @@ article:has(#about-shell) .dynamic-title { display: none; }
   opacity: 0.6;
 }
 
+#about-shell .ab-resume {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: clamp(1rem, 2.6vw, 1.9rem);
+  align-items: center;
+  padding: clamp(1.15rem, 2.6vw, 1.85rem);
+  border: 1px solid var(--main-border-color);
+  border-radius: var(--radius-panel, 20px);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.035), rgba(255, 255, 255, 0)),
+    var(--card-bg);
+  box-shadow: var(--card-shadow);
+}
+
+#about-shell .ab-resume-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-bottom: 0.8rem;
+  padding: 0.28rem 0.68rem;
+  border: 1px solid var(--accent-line);
+  border-radius: 99px;
+  background: var(--accent-soft);
+  color: var(--heading-color);
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+#about-shell .ab-resume-tag i {
+  color: var(--accent-bright);
+  font-size: 0.68rem;
+}
+
+#about-shell .ab-resume h3 {
+  margin: 0 0 0.45rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.15rem, 2.1vw, 1.42rem);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--heading-color);
+}
+
+#about-shell .ab-resume-lead {
+  max-width: 54ch;
+  margin: 0 0 0.95rem;
+  color: var(--text-muted-color);
+  font-size: 0.85rem;
+  line-height: 1.65;
+}
+
+#about-shell .ab-resume-points {
+  display: grid;
+  gap: 0.42rem;
+  margin: 0 0 1.15rem;
+  padding: 0;
+  list-style: none;
+}
+
+#about-shell .ab-resume-points li {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  margin: 0;
+  color: var(--text-muted-color);
+  font-size: 0.8rem;
+  line-height: 1.55;
+}
+
+#about-shell .ab-resume-points i {
+  flex: 0 0 1.05rem;
+  width: 1.05rem;
+  text-align: center;
+  color: var(--accent-bright);
+  font-size: 0.72rem;
+}
+
+#about-shell .ab-resume-points b {
+  margin-right: 0.3rem;
+  color: var(--heading-color);
+  font-weight: 600;
+}
+
+#about-shell a.ab-resume-thumb {
+  position: relative;
+  justify-self: center;
+  display: block;
+  width: min(100%, 17.5rem);
+  border: 1px solid var(--main-border-color);
+  border-bottom: 1px solid var(--main-border-color) !important;
+  border-radius: 14px;
+  background: var(--card-bg);
+  color: #fff !important;
+  text-decoration: none !important;
+  box-shadow:
+    0 22px 45px -24px rgba(0, 0, 0, 0.75),
+    0 0 0 1px var(--accent-line);
+  overflow: hidden;
+  transition:
+    transform 0.24s var(--ease-out, ease),
+    border-color 0.2s ease,
+    box-shadow 0.24s ease;
+}
+
+#about-shell a.ab-resume-thumb:hover {
+  transform: translateY(-4px) rotate(-0.4deg);
+  border-color: var(--accent-line) !important;
+  color: #fff !important;
+  box-shadow:
+    0 28px 55px -26px rgba(0, 0, 0, 0.8),
+    0 0 0 1px var(--accent-line),
+    0 0 36px -18px var(--accent);
+}
+
+#about-shell .ab-resume-thumb img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 816 / 1056;
+}
+
+#about-shell .ab-resume-open {
+  position: absolute;
+  right: 0.6rem;
+  bottom: 0.6rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  padding: 0.34rem 0.62rem;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 99px;
+  background: rgba(8, 9, 12, 0.84);
+  color: #fff;
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  box-shadow: 0 8px 22px -10px rgba(0, 0, 0, 0.9);
+  transition: background 0.2s ease;
+}
+
+#about-shell a.ab-resume-thumb:hover .ab-resume-open {
+  background: var(--accent);
+}
+
 #about-shell .ab-cta {
   display: flex;
   flex-wrap: wrap;
@@ -549,6 +697,14 @@ article:has(#about-shell) .dynamic-title { display: none; }
 
   #about-shell .ab-two-col {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  #about-shell .ab-resume {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  #about-shell a.ab-resume-thumb {
+    width: min(100%, 15.5rem);
   }
 
   #about-shell .ab-social-grid {
@@ -603,7 +759,10 @@ article:has(#about-shell) .dynamic-title { display: none; }
         <span class="ab-chip"><i class="fas fa-certificate"></i> CRTP</span>
       </div>
       <div class="hero-actions">
-        <a class="btn-accent" href="mailto:{{ site.social.email }}">
+        <a class="btn-accent" href="{{ '/assets/files/Aashwin_Sharma_Resume.pdf' | relative_url }}" target="_blank" rel="noopener">
+          <i class="fas fa-file-pdf"></i> R&eacute;sum&eacute;
+        </a>
+        <a class="btn-ghost" href="mailto:{{ site.social.email }}">
           <i class="fas fa-envelope"></i> Get in touch
         </a>
         <a class="btn-ghost" href="https://github.com/{{ site.github.username }}" target="_blank" rel="noopener">
@@ -641,6 +800,54 @@ article:has(#about-shell) .dynamic-title { display: none; }
     <div class="ab-stat">
       <span class="ab-stat-num">2</span>
       <span class="ab-stat-lbl">Certifications</span>
+    </div>
+  </section>
+
+  <section class="ab-section" id="resume">
+    <div class="ab-section-head">
+      <span class="ab-kicker">// resume</span>
+      <h2>R&eacute;sum&eacute;</h2>
+    </div>
+    <div class="ab-resume">
+      <div class="ab-resume-copy">
+        <span class="ab-resume-tag"><i class="fas fa-file-pdf"></i> PDF &middot; One page &middot; Dec 2026</span>
+        <h3>Aashwin Sharma &mdash; Cybersecurity Engineer</h3>
+        <p class="ab-resume-lead">
+          One page covering my red team and Active Directory experience, certifications, projects
+          and CTF results &mdash; the short version of everything on this site.
+        </p>
+        <ul class="ab-resume-points">
+          <li>
+            <i class="fas fa-briefcase"></i>
+            <span><b>Experience</b>COE Security LLC (Cybersecurity Engineer) &middot; ShadowFox (Security Analyst Intern)</span>
+          </li>
+          <li>
+            <i class="fas fa-certificate"></i>
+            <span><b>Certifications</b>CRTO &middot; CRTP</span>
+          </li>
+          <li>
+            <i class="fas fa-shield-halved"></i>
+            <span><b>Projects</b>AD Detection-as-Code Lab &middot; Security Research Blog</span>
+          </li>
+          <li>
+            <i class="fas fa-graduation-cap"></i>
+            <span><b>Education</b>B.Tech CSE (Cybersecurity), SRM Institute of Science and Technology &middot; CGPA 8.20/10</span>
+          </li>
+        </ul>
+        <div class="hero-actions">
+          <a class="btn-accent" href="{{ '/assets/files/Aashwin_Sharma_Resume.pdf' | relative_url }}" target="_blank" rel="noopener">
+            <i class="fas fa-file-pdf"></i> View r&eacute;sum&eacute;
+          </a>
+          <a class="btn-ghost" href="{{ '/assets/files/Aashwin_Sharma_Resume.pdf' | relative_url }}" download="Aashwin_Sharma_Resume.pdf">
+            <i class="fas fa-download"></i> Download PDF
+          </a>
+        </div>
+      </div>
+
+      <a class="ab-resume-thumb" href="{{ '/assets/files/Aashwin_Sharma_Resume.pdf' | relative_url }}" target="_blank" rel="noopener" aria-label="Open Aashwin Sharma's r&eacute;sum&eacute; (PDF)">
+        <img src="{{ '/assets/img/resume-preview.png' | relative_url }}" width="816" height="1056" alt="First page of Aashwin Sharma's r&eacute;sum&eacute;" loading="lazy">
+        <span class="ab-resume-open"><i class="fas fa-arrow-up-right-from-square"></i> Open PDF</span>
+      </a>
     </div>
   </section>
 
