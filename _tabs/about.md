@@ -598,10 +598,15 @@ article:has(#about-shell) .dynamic-title { display: none; }
   justify-self: center;
   display: block;
   width: min(100%, 17.5rem);
+  aspect-ratio: 816 / 1056;
   border: 1px solid var(--main-border-color);
   border-bottom: 1px solid var(--main-border-color) !important;
   border-radius: 14px;
-  background: var(--card-bg);
+  background-color: #fff;
+  background-image: url("{{ '/assets/img/resume-preview.png' | relative_url }}");
+  background-repeat: no-repeat;
+  background-position: top center;
+  background-size: 100% 100%;
   color: #fff !important;
   text-decoration: none !important;
   box-shadow:
@@ -622,13 +627,6 @@ article:has(#about-shell) .dynamic-title { display: none; }
     0 28px 55px -26px rgba(0, 0, 0, 0.8),
     0 0 0 1px var(--accent-line),
     0 0 36px -18px var(--accent);
-}
-
-#about-shell .ab-resume-thumb img {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 816 / 1056;
 }
 
 #about-shell .ab-resume-open {
@@ -844,8 +842,7 @@ article:has(#about-shell) .dynamic-title { display: none; }
         </div>
       </div>
 
-      <a class="ab-resume-thumb" href="{{ '/assets/files/Aashwin_Sharma_Resume.pdf' | relative_url }}" target="_blank" rel="noopener" aria-label="Open Aashwin Sharma's r&eacute;sum&eacute; (PDF)">
-        <img src="{{ '/assets/img/resume-preview.png' | relative_url }}" width="816" height="1056" alt="First page of Aashwin Sharma's r&eacute;sum&eacute;" loading="lazy">
+      <a class="ab-resume-thumb" href="{{ '/assets/files/Aashwin_Sharma_Resume.pdf' | relative_url }}" target="_blank" rel="noopener" aria-label="Open Aashwin Sharma's r&eacute;sum&eacute; as PDF (first-page preview)">
         <span class="ab-resume-open"><i class="fas fa-arrow-up-right-from-square"></i> Open PDF</span>
       </a>
     </div>
