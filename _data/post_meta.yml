@@ -370,3 +370,8 @@
   os: windows
   chain: [Foothold, RID Brute, AS-REP Roast, Domain Admin]
 
+"/posts/darkness-htb/":
+  difficulty: easy
+  os: windows
+  chain: [Foothold, TeamCity RCE, Certighost, DCSync, Domain Admin]
+
