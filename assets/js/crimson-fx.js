@@ -972,55 +972,68 @@
       });
     }
     if (entry.ai) badges.appendChild(makePill('ai', 'AI Generated', 'fa-robot'));
-    if (entry.chain) {
-      var c = Array.isArray(entry.chain) ? entry.chain : [entry.chain];
-      badges.appendChild(makePill('steps', c.length + ' stages'));
-    }
     if (badges.childNodes.length) {
       if (title && title.parentNode === header) title.insertAdjacentElement('afterend', badges);
       else header.appendChild(badges);
     }
 
-    // ---- attack path ------------------------------------------------------
+    // ---- chain: stage count + attack path ---------------------------------
+    // Locked posts defer both until their content gate is unlocked.
     var chain = Array.isArray(entry.chain) ? entry.chain.filter(Boolean) : entry.chain ? [entry.chain] : [];
-    if (chain.length < 2) return;
+    var gate = document.querySelector('[data-locked-content]');
+    var locked = !!(gate && !gate.classList.contains('is-unlocked'));
 
-    var nav = document.createElement('div');
-    nav.className = 'attack-path';
-    nav.setAttribute('aria-label', 'Attack path');
+    function addChain(steps) {
+      steps = steps || chain;
+      if (!steps.length) return;
+      badges.appendChild(makePill('steps', steps.length + ' stages'));
+      if (steps.length < 2) return;
 
-    var head = document.createElement('div');
-    head.className = 'ap-head';
-    var label = document.createElement('span');
-    label.className = 'ap-label';
-    label.textContent = '// attack path';
-    label.setAttribute('aria-hidden', 'true');
-    var count = document.createElement('span');
-    count.className = 'ap-count';
-    count.textContent = chain.length + ' stages';
-    head.appendChild(label);
-    head.appendChild(count);
+      var nav = document.createElement('div');
+      nav.className = 'attack-path';
+      nav.setAttribute('aria-label', 'Attack path');
 
-    var ol = document.createElement('ol');
-    ol.className = 'ap-chain';
-    chain.forEach(function (step, i) {
-      var li = document.createElement('li');
-      li.className = 'ap-node';
-      var idx = document.createElement('span');
-      idx.className = 'ap-idx';
-      idx.setAttribute('aria-hidden', 'true');
-      idx.textContent = (i + 1 < 10 ? '0' : '') + (i + 1);
-      var name = document.createElement('span');
-      name.className = 'ap-name';
-      name.textContent = step;
-      li.appendChild(idx);
-      li.appendChild(name);
-      ol.appendChild(li);
-    });
+      var head = document.createElement('div');
+      head.className = 'ap-head';
+      var label = document.createElement('span');
+      label.className = 'ap-label';
+      label.textContent = '// attack path';
+      label.setAttribute('aria-hidden', 'true');
+      var count = document.createElement('span');
+      count.className = 'ap-count';
+      count.textContent = steps.length + ' stages';
+      head.appendChild(label);
+      head.appendChild(count);
 
-    nav.appendChild(head);
-    nav.appendChild(ol);
-    header.insertAdjacentElement('afterend', nav);
+      var ol = document.createElement('ol');
+      ol.className = 'ap-chain';
+      steps.forEach(function (step, i) {
+        var li = document.createElement('li');
+        li.className = 'ap-node';
+        var idx = document.createElement('span');
+        idx.className = 'ap-idx';
+        idx.setAttribute('aria-hidden', 'true');
+        idx.textContent = (i + 1 < 10 ? '0' : '') + (i + 1);
+        var name = document.createElement('span');
+        name.className = 'ap-name';
+        name.textContent = step;
+        li.appendChild(idx);
+        li.appendChild(name);
+        ol.appendChild(li);
+      });
+
+      nav.appendChild(head);
+      nav.appendChild(ol);
+      header.insertAdjacentElement('afterend', nav);
+    }
+
+    if (locked) {
+      gate.addEventListener('darkness:unlocked', function (e) {
+        addChain(e && e.detail && Array.isArray(e.detail.chain) ? e.detail.chain : chain);
+      }, { once: true });
+    } else {
+      addChain();
+    }
   }
 
   function initPostMeta() {

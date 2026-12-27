@@ -374,5 +374,4 @@
   difficulty: easy
   os: windows
   ai: true
-  chain: [Foothold, TeamCity RCE, Certighost, DCSync, Domain Admin]
 
