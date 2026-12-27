@@ -163,6 +163,9 @@ layout: default
                 {% elsif meta.os %}
                   <span class="meta-pill os os-{{ meta.os }}"><i class="fab fa-{{ meta.os }}" aria-hidden="true"></i>{{ meta.os }}</span>
                 {% endif %}
+                {% if meta.ai %}
+                  <span class="meta-pill ai"><i class="fas fa-robot" aria-hidden="true"></i>AI Generated</span>
+                {% endif %}
               </div>
             {% endif %}
             {% if post.categories.size > 0 %}

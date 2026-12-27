@@ -948,7 +948,7 @@
     s.className = 'meta-pill ' + cls;
     if (icon) {
       var i = document.createElement('i');
-      i.className = 'fab fa-' + icon;
+      i.className = (icon.indexOf('fa-') === 0 ? 'fas ' : 'fab fa-') + icon;
       i.setAttribute('aria-hidden', 'true');
       s.appendChild(i);
     }
@@ -971,6 +971,7 @@
         badges.appendChild(makePill('os os-' + o, o, o === 'windows' || o === 'linux' ? o : null));
       });
     }
+    if (entry.ai) badges.appendChild(makePill('ai', 'AI Generated', 'fa-robot'));
     if (entry.chain) {
       var c = Array.isArray(entry.chain) ? entry.chain : [entry.chain];
       badges.appendChild(makePill('steps', c.length + ' stages'));

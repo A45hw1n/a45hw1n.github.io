@@ -144,6 +144,9 @@ layout: page
               {%- elsif os_key == 'other' -%}
                 <span class="meta-pill os"><i class="fa-solid fa-server" aria-hidden="true"></i>{{ m.os | join: ' + ' | capitalize }}</span>
               {%- endif -%}
+              {%- if m.ai -%}
+                <span class="meta-pill ai"><i class="fas fa-robot" aria-hidden="true"></i>AI Generated</span>
+              {%- endif -%}
             </span>
             <span class="arc-card-go" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></span>
           </a>

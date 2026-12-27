@@ -1938,6 +1938,17 @@ html.cursor-on .cursor-ring {
     0 0 16px -8px rgba(0, 240, 255, 0.7);
 }
 
+.meta-pill.ai {
+  color: #d9c9ff;
+  border-color: rgba(167, 139, 250, 0.55);
+  background: rgba(139, 92, 246, 0.2);
+  font-weight: 600;
+}
+
+.meta-pill.ai i {
+  color: #c4b5fd;
+}
+
 #post-list .post-card-flags {
   position: absolute;
   top: 0.8rem;
@@ -2056,6 +2067,42 @@ html.fx-tilt #post-list .post-card[data-tilt]:hover {
   color: #fff;
   border-color: rgba(0, 240, 255, 0.55);
   background: linear-gradient(96deg, #7d0f24, #f5283f 42%, #a41a4f 68%, #0093ad);
+}
+
+.post-badges .meta-pill.ai {
+  color: #d9c9ff;
+  border-color: rgba(167, 139, 250, 0.55);
+  background: rgba(139, 92, 246, 0.2);
+}
+
+.post-badges .meta-pill.ai i {
+  color: #c4b5fd;
+}
+
+:root[data-bs-theme='light'] .meta-pill.ai,
+:root[data-bs-theme='light'] .post-badges .meta-pill.ai {
+  color: #6d28d9;
+  border-color: rgba(109, 40, 217, 0.35);
+  background: rgba(139, 92, 246, 0.12);
+}
+
+:root[data-bs-theme='light'] .meta-pill.ai i,
+:root[data-bs-theme='light'] .post-badges .meta-pill.ai i {
+  color: #7c3aed;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-bs-theme]) .meta-pill.ai,
+  :root:not([data-bs-theme]) .post-badges .meta-pill.ai {
+    color: #6d28d9;
+    border-color: rgba(109, 40, 217, 0.35);
+    background: rgba(139, 92, 246, 0.12);
+  }
+
+  :root:not([data-bs-theme]) .meta-pill.ai i,
+  :root:not([data-bs-theme]) .post-badges .meta-pill.ai i {
+    color: #7c3aed;
+  }
 }
 
 .attack-path {
@@ -3260,6 +3307,18 @@ html.cmdk-open body {
   box-shadow:
     0 0 18px -6px rgba(45, 255, 133, 0.85),
     0 0 16px -8px rgba(201, 255, 61, 0.8);
+}
+
+:root[data-doom] .meta-pill.ai,
+:root[data-doom] .post-badges .meta-pill.ai {
+  border-color: rgba(201, 255, 61, 0.45);
+  background: rgba(201, 255, 61, 0.14);
+  color: #e0ff6e;
+}
+
+:root[data-doom] .meta-pill.ai i,
+:root[data-doom] .post-badges .meta-pill.ai i {
+  color: #d2ff4a;
 }
 
 /* Hover spotlight on post cards: emerald + acid instead of crimson + cyan.
