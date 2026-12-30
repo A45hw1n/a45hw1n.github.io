@@ -5444,3 +5444,33 @@ main:has(#archives-shell) > article > .dynamic-title ~ .content {
   color: var(--heading-color) !important;
   box-shadow: inset 0 0 0 1px rgba(var(--pn-accent-rgb), 0.14) !important;
 }
+
+/* ==========================================================================
+   CURSOR SIZE TWEAK (2026-12-30)
+   - slightly smaller default reticle ring (28px) and dot (5px)
+   - hovering links / buttons / cards keeps the SAME size (no 1.55x grow);
+     it only brightens the ring a little
+   - text caret and click-in shrink still work
+   ========================================================================== */
+.cursor-dot {
+  width: 5px;
+  height: 5px;
+}
+.cursor-ring::before {
+  width: 28px;
+  height: 28px;
+}
+.cursor-ring.is-link::before {
+  transform: none;
+  background: rgba(245, 40, 63, 0.1);
+  border-color: var(--accent);
+  box-shadow: 0 0 14px rgba(245, 40, 63, 0.26);
+}
+.cursor-ring.is-link.is-down::before {
+  transform: scale(0.8);
+}
+:root[data-doom] .cursor-ring.is-link::before {
+  transform: none;
+  background: rgba(45, 255, 133, 0.12);
+  box-shadow: 0 0 14px rgba(45, 255, 133, 0.3);
+}
